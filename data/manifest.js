@@ -10,6 +10,8 @@ QB.files = [
   'bio.js',
   'ana.js',
   'pk.js',
+  // 授業回の名前
+  'lectures.js',
   // 過去問
   'pha-past-2025.js',
   'pha-past-2024.js',
