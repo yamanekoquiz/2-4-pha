@@ -32,6 +32,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .crumb{display:flex;align-items:center;gap:8px;font-size:15px;opacity:.85;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .crumb i{font-style:normal;opacity:.5}
+.crumb>*{flex-shrink:0}
+@media (max-width:600px){.crumb>:not(:nth-last-child(-n+2)){display:none}}
 .bar .sp{flex:1}
 .bar .lnk{font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;white-space:nowrap}
 .bar .lnk:hover{background:rgba(255,255,255,.1)}
@@ -400,10 +402,72 @@ details.rv{border-top-color:#1e293b}
 details.rv.ok .mk{color:var(--cyan)}
 .toast{background:#0f172a;color:var(--ink);border:1px solid rgba(103,232,249,.35)}
 code{font-size:.9em;color:var(--cyan)}
+
+/* lecture pages: list on the left, 01 points / 02 practice / 03 past exams on the right */
+.lecwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.lecnav{position:sticky;top:76px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 96px);overflow:auto;padding-right:4px}
+.lecnav .lbl{margin-bottom:6px}
+.lecnav a{display:grid;gap:2px;padding:10px 12px 10px 14px;background:var(--panel);border:1px solid #1e293b;border-left:3px solid transparent;clip-path:var(--cut-s);color:var(--ink);text-decoration:none}
+.lecnav a:hover{border-color:#475569;border-left-color:var(--c2)}
+.lecnav a[aria-current=page]{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,#0f172a),#0f172a);border-color:color-mix(in srgb,var(--c2) 50%,transparent);border-left-color:var(--c2);box-shadow:0 0 18px color-mix(in srgb,var(--c2) 18%,transparent)}
+.lecnav .ln{font-family:"Orbitron",sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--c2)}
+.lecnav .lt{font-size:14px;font-weight:700;line-height:1.4}
+.lecnav .lm{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.lecnav .lm .pbar{flex:1;height:4px;display:block;margin:0}
+.lechead{background:radial-gradient(600px 240px at 100% 0%,color-mix(in srgb,var(--c2) 20%,transparent),transparent 70%),linear-gradient(135deg,rgba(16,16,16,.95),rgba(12,19,38,.9));border:1px solid color-mix(in srgb,var(--c2) 35%,transparent);border-left:3px solid var(--c2);clip-path:var(--cut);padding:clamp(18px,2.6vw,28px);margin-bottom:20px}
+.lechead .lk{display:flex;align-items:baseline;gap:12px;font-family:"Orbitron",sans-serif;font-weight:900;font-size:13px;letter-spacing:.22em;color:var(--c2);text-shadow:0 0 14px color-mix(in srgb,var(--c2) 50%,transparent)}
+.lechead .lk i{font-style:normal;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;font-weight:600;color:var(--mute);text-shadow:none}
+.lechead h2{margin:8px 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.35}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.kw span{font-size:12.5px;padding:4px 10px;border:1px solid color-mix(in srgb,var(--c2) 35%,transparent);background:color-mix(in srgb,var(--c2) 8%,transparent);color:#cbd5e1;clip-path:var(--cut-s)}
+.lsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lsteps a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;background:rgba(3,8,22,.7);border:1px solid #1e293b;clip-path:var(--cut-s);color:var(--ink);text-decoration:none}
+.lsteps a:hover{border-color:var(--c2)}
+.lsteps b{grid-row:span 2;font-family:"Orbitron",sans-serif;font-size:22px;font-weight:900;color:var(--c2)}
+.lsteps span{font-weight:700;font-size:14px}
+.lsteps small{color:var(--mute);font-size:12px}
+.lsec{background:linear-gradient(135deg,rgba(16,16,16,.95),rgba(12,19,38,.9));border:1px solid var(--line);clip-path:var(--cut);padding:clamp(18px,2.6vw,28px);margin-bottom:20px;scroll-margin-top:80px}
+.lsec>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-size:20px}
+.lsec>h3 b{font-family:"Orbitron",sans-serif;font-weight:900;font-size:24px;color:var(--c2);text-shadow:0 0 14px color-mix(in srgb,var(--c2) 45%,transparent)}
+.lsec>h3 small{font-size:12px;font-weight:500;color:var(--mute)}
+.pts{display:grid;gap:12px}
+.pts article{background:rgba(3,8,22,.55);border:1px solid #1e293b;border-left:2px solid color-mix(in srgb,var(--c2) 60%,transparent);padding:14px 18px}
+.pts h4{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:16px}
+.pts h4 span{font-family:"Orbitron",sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--c2)}
+.pts ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.pts li{line-height:1.75;font-size:15px}
+.pts li::marker{color:var(--c2)}
+.pts li b{color:#fff;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c2) 32%,transparent) 62%);font-weight:700}
+.lstat{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:10px;color:var(--mute);font-size:14px}
+.lstat b{font-family:"Orbitron",sans-serif;color:#fff;font-size:18px;margin:0 2px}
+.lstat em{font-style:normal;margin-left:8px;font-size:12px}
+.lstat .hot{color:#fde68a}
+.lsec .pbar{margin:4px 0 14px}
+.lsec .uchips{margin-bottom:14px}
+.lsec .acts{display:flex;flex-wrap:wrap;gap:8px}
+.plist{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #1e293b;max-height:420px;overflow:auto}
+.plist li{border-bottom:1px solid #1e293b}.plist button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 6px;font-size:14px}.plist button:hover{background:color-mix(in srgb,var(--c2) 8%,transparent)}.plist button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+
+.plist .pt{font-size:12px;color:var(--mute)}
+.plist .pq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist li.ok .pt{color:var(--cyan)}
+.plist li.ng .pt{color:var(--red)}
+.plist .freq{font-size:11.5px;padding:2px 8px}
+.lpager{display:flex;justify-content:space-between;gap:8px}
+@media (max-width:860px){
+  .lecwrap{grid-template-columns:1fr;gap:14px}
+  .lecnav{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px}
+  .lecnav .lbl{display:none}
+  .lecnav a{min-width:180px;flex:0 0 auto}
+  .lsteps{grid-template-columns:1fr}
+  .plist button{grid-template-columns:1fr auto}
+  .plist .pq{grid-column:1/-1;white-space:normal}
+}
 </style>
 <script>
 window.QB={sets:{},exams:{},lec:{},files:[],
-  lecture:function(k,key,t){(this.lec[k]=this.lec[k]||{})[key]=t},
+  lecx:{},
+  lecture:function(k,key,t,o){(this.lec[k]=this.lec[k]||{})[key]=t;(this.lecx[k]=this.lecx[k]||{})[key]=o||{}},
   add:function(k,a){(this.sets[k]=this.sets[k]||[]).push.apply(this.sets[k],a)},
   exam:function(k,e){(this.exams[k]=this.exams[k]||[]).push(e)}};
 </script>
@@ -552,15 +616,21 @@ function build(){
 function uniqLatest(list){const seen=new Set(),out=[];list.forEach(e=>e.qs.forEach(q=>{if(!seen.has(q.key)){seen.add(q.key);out.push(q)}}));return out}
 function exById(id){for(const s of SUBJ){const l=EXAMS[s.k]||[];const e=l.find(x=>x.id===id);if(e)return e;
     if(id===s.k+'~freq'){const qs=uniqLatest(l).filter(q=>q.years.length>=3).sort((a,b)=>b.years.length-a.years.length);return qs.length?{id,s:s.k,virtual:true,title:'頻出問題',qs}:null}
-    const pre=s.k+'~u~';if(id.startsWith(pre)){const u=id.slice(pre.length);const qs=uniqLatest(l).filter(q=>q.u===u);return qs.length?{id,s:s.k,virtual:true,title:u+'（全年度）',qs}:null}}
+    const pre=s.k+'~u~';if(id.startsWith(pre)){const u=id.slice(pre.length);const qs=uniqLatest(l).filter(q=>q.u===u);return qs.length?{id,s:s.k,virtual:true,title:u+'（全年度）',qs}:null}
+    const lp=s.k+'~l~';if(id.startsWith(lp)){const key=id.slice(lp.length),x=lecturesOf(s.k).find(o=>o.key===key);if(!x)return null;const qs=lecPast(s.k,x);qs.forEach(q=>{EXQ[q.id]=q});
+      return qs.length?{id,s:s.k,virtual:true,title:key+' '+(x.title||'')+'の過去問',qs,back:subjHash(s.k,'lec',key)}:null}}
   return null}
 const bank=()=>BUILT.concat(custom);
 /* 授業回：q.l があればそれ、なければ出典「第N回講義」「12/8講義」、単元「第N回 〜」から読み取る */
 const lecOf=q=>{if(q.l)return String(q.l);let m=String(q.src||'').match(/(第\d+回|\d{1,2}\/\d{1,2})講義/);if(m)return m[1];m=String(q.u||'').match(/^(第\d+回)/);return m?m[1]:''};
 const lecSort=k=>{let m=k.match(/^第(\d+)回/);if(m)return +m[1];m=k.match(/^(\d+)\/(\d+)/);if(m){const mo=+m[1];return (mo<4?mo+12:mo)*100+(+m[2])}return 9999};
 const unitLabel=u=>String(u||'').replace(/^第\d+回\s*/,'');
-function lecturesOf(k){const qs=bank().filter(q=>q.s===k),keys=[];qs.forEach(q=>{const l=lecOf(q);if(l&&!keys.includes(l))keys.push(l)});
-  return keys.sort((a,b)=>lecSort(a)-lecSort(b)).map(key=>({key,title:(QB.lec[k]||{})[key]||'',qs:qs.filter(q=>lecOf(q)===key)}))}
+function lecturesOf(k){const qs=bank().filter(q=>q.s===k),keys=Object.keys(QB.lec[k]||{});qs.forEach(q=>{const l=lecOf(q);if(l&&!keys.includes(l))keys.push(l)});
+  return keys.sort((a,b)=>lecSort(a)-lecSort(b)).map(key=>({key,title:(QB.lec[k]||{})[key]||'',opt:(QB.lecx[k]||{})[key]||{},qs:qs.filter(q=>lecOf(q)===key)}))}
+/* 授業回ごとの「オリジナル演習問題」と「過去問」：出典が過去問・国試の問題と、opt.pu の単元に入る定期試験の問題が過去問側 */
+const lecOrig=x=>x.qs.filter(q=>!isPast(q));
+function lecPast(k,x){const pu=x.opt.pu||[];const ex=pu.length?uniqLatest(EXAMS[k]||[]).filter(q=>pu.includes(q.u)):[];
+  return ex.concat(x.qs.filter(q=>isPast(q)&&!isNum(q)&&Array.isArray(q.ch)))}
 const st=q=>{if(q&&q.grp){let b=null;q.grp.forEach(o=>{const p=prog[o.id];if(p&&(!b||(p.t||0)>(b.t||0)))b=p});return b}return prog[q.id]};
 const mast=q=>{const p=st(q);return !!p&&p.b>=2};
 const weak=q=>{const p=st(q);return !!p&&(p.ok===false||p.due<=Date.now())};
@@ -582,7 +652,7 @@ const pctOf=(a,b)=>b?Math.round(a/b*100):0;
 let R={v:''},curS='';
 function parse(){const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
   if(p[0]==='make')return{v:'make'};
-  if(SN[p[0]])return{v:'subj',s:p[0],m:['lec','drill','past','cards','stats'].includes(p[1])?p[1]:'top',x:p[1]==='past'&&p[2]||''};
+  if(SN[p[0]])return{v:'subj',s:p[0],m:['lec','drill','past','cards','stats'].includes(p[1])?p[1]:'top',x:(p[1]==='past'||p[1]==='lec')&&p[2]||''};
   return{v:'home'}}
 const subjHash=(s,m,x)=>'#/'+s+(m&&m!=='top'?'/'+m:'')+(x?'/'+encodeURIComponent(x):'');
 function route(){const prev=R;R=parse();
@@ -605,7 +675,7 @@ function route(){const prev=R;R=parse();
     else if(pane==='stats')renderStats()}
   if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x)window.scrollTo(0,0)}
 const MODES=[['top','概要'],['lec','授業の復習'],['drill','演習問題'],['past','過去問'],['cards','暗記カード'],['stats','成績']];
-function renderCrumb(){let h='';if(R.v==='subj'){const s=SN[R.s];h=`<i>/</i><a href="#/${s.k}">${esc(s.n)}</a>`;if(R.m!=='top'){const m=MODES.find(x=>x[0]===R.m);h+=`<i>/</i>${R.x?`<a href="${subjHash(R.s,'past')}">過去問</a>`:esc(m[1])}`}}else if(R.v==='make')h='<i>/</i>問題を足す';$('#crumb').innerHTML=h}
+function renderCrumb(){let h='';if(R.v==='subj'){const s=SN[R.s];h=`<i>/</i><a href="#/${s.k}">${esc(s.n)}</a>`;if(R.m!=='top'){const m=MODES.find(x=>x[0]===R.m);h+=`<i>/</i>${R.x?`<a href="${subjHash(R.s,R.m)}">${esc(m[1])}</a><i>/</i>${esc(R.m==='lec'?R.x:'')}`.replace(/<i>\/<\/i>$/,''):esc(m[1])}`}}else if(R.v==='make')h='<i>/</i>問題を足す';$('#crumb').innerHTML=h}
 
 /* ---------- home ---------- */
 function renderHome(){const all=SUBJ.map(s=>subjStats(s.k));const td=day.d===todayKey()?day:{n:0,k:0};
@@ -636,25 +706,46 @@ function renderTopPane(){const x=subjStats(curS),d=bank().filter(q=>q.s===curS),
     <a class="mode" href="${subjHash(curS,'past')}"><span class="mi">${ICON_PAST}</span><span class="mk">Past exams</span><span class="mt">過去問演習</span><span class="md">${x.y?'定期試験を年度ごとに、本番と同じ番号順で。一問ずつ答え合わせも、最後にまとめて採点もできます。':'この科目の過去問はまだ登録されていません。データを足すとここから解けます。'}</span><span class="mn"><b>${x.y}</b>年分${x.y?`<span class="meta" style="font-weight:500">（重複を除いて${x.eq}問）</span>`:''}</span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="minor"><a class="btn" href="${subjHash(curS,'cards')}">暗記カードでおさらい</a><a class="btn" href="${subjHash(curS,'stats')}">成績を見る</a>${x.due?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="drillrv" data-s="${curS}">復習待ち ${x.due}問を解く</a>`:''}</div>
-  ${(()=>{const ls=lecturesOf(curS);return ls.length?`<div class="ublock"><h2>授業回ごとに復習</h2><div class="uchips">${ls.map(x=>`<a class="chip" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}"><b>${esc(x.key)}</b> ${esc(x.title)} <small>${x.qs.filter(mast).length}/${x.qs.length}</small></a>`).join('')}</div></div>`:''})()}
+  ${(()=>{const ls=lecturesOf(curS);return ls.length?`<div class="ublock"><h2>授業回ごとに復習<small style="font-weight:500;font-size:13px;color:var(--mute);margin-left:10px">学習ポイント → オリジナル演習 → 過去問</small></h2><div class="uchips">${ls.map(x=>{const a=lecOrig(x).concat(lecPast(curS,x));return `<a class="chip" href="${subjHash(curS,'lec',x.key)}"><b>${esc(x.key)}</b> ${esc(x.title)} <small>${a.filter(mast).length}/${a.length}</small></a>`}).join('')}</div></div>`:''})()}
   ${us.length>1?`<div class="ublock"><h2>単元を選んで演習</h2><div class="uchips">${us.map(u=>{const uq=d.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-u="${esc(u)}">${esc(u)} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div></div>`:''}`}
 
 /* ---------- lectures ---------- */
-function lecCard(x,big){const qs=x.qs,m=qs.filter(mast).length,due=qs.filter(weak).length,fresh=qs.filter(q=>!st(q)).length,us=unitsOf(qs);
-  return `<article class="yc lc"><span class="yy">${esc(x.key)}</span><h3>${esc(x.title||'（授業名未登録）')}</h3>
-    <span class="meta">${qs.length}問・習得 ${m}/${qs.length}・正答率 ${rate(qs)}${fresh?`・まだ解いていない ${fresh}問`:''}</span>
-    <div class="pbar" style="margin-top:8px"><i style="width:${pctOf(m,qs.length)}%"></i></div>
-    ${big&&us.length>1?`<div class="uchips" style="margin-top:12px">${us.map(u=>{const uq=qs.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(x.key)}" data-u="${esc(u)}">${esc(unitLabel(u))} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div>`:''}
-    <div class="acts"><a class="btn pri" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}">この回を復習</a>${due?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${due}問</a>`:''}</div></article>`}
+const lecNo=i=>'LEC '+String(i+1).padStart(2,'0');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
-  if(!ls.length){el.innerHTML=`<div class="empty"><h2>授業回ごとの問題はまだありません</h2><p class="sub">講義資料から作った問題を足すと、ここに授業回ごとに並びます。</p></div>`;return}
-  const tot=ls.reduce((a,x)=>a+x.qs.length,0);
-  el.innerHTML=`<div class="intro"><h2>${ls.length}回分の授業</h2><span class="meta">ここまでの授業の講義資料から作った問題・計${tot}問。新しい回の資料を足すと、ここに増えていきます。</span></div>
-    <div class="ycards lcards">${ls.map(x=>lecCard(x,true)).join('')}</div>`}
+  if(!ls.length){el.innerHTML=`<div class="empty"><h2>授業回はまだ登録されていません</h2><p class="sub">data/lectures.js に授業回を足すと、ここに学習ポイント・演習問題・過去問が並びます。</p></div>`;return}
+  let i=ls.findIndex(x=>x.key===R.x);if(i<0)i=ls.length-1;
+  const x=ls[i],o=x.opt,orig=lecOrig(x),past=lecPast(curS,x),pts=o.pts||[];
+  const nav=ls.map((y,j)=>{const a=lecOrig(y).concat(lecPast(curS,y)),m=a.filter(mast).length;
+    return `<a href="${subjHash(curS,'lec',y.key)}"${j===i?' aria-current="page"':''}><span class="ln">${lecNo(j)}</span><span class="lt">${esc(y.title||y.key)}</span><span class="lm">${esc(y.key)}${y.opt.date&&y.opt.date!==y.key?'・'+esc(y.opt.date):''}<i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></span></a>`}).join('');
+  const om=orig.filter(mast).length,odue=orig.filter(weak).length,ofresh=orig.filter(q=>!st(q)).length,us=unitsOf(orig);
+  const pm=past.filter(mast).length,exN=past.filter(q=>q.ex).length,kN=past.length-exN,yrs=[...new Set(past.filter(q=>q.ex).flatMap(q=>q.years||[q.year]))].sort(),hot=past.filter(q=>q.years&&q.years.length>=3).length;
+  const lexId=curS+'~l~'+x.key,la=att[lexId]||[],last=la[la.length-1],lw=last?last.wrong.filter(id=>EXQ[id]||past.some(q=>q.id===id)):[];
+  const step=(n,h,id,c)=>`<a href="#${id}" data-act="jump" data-to="${id}"><b>${n}</b><span>${h}</span><small>${c}</small></a>`;
+  el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="授業回"><p class="lbl">LECTURES</p>${nav}</nav><div class="lecmain">
+    <header class="lechead"><span class="lk">${lecNo(i)}<i>${esc(x.key)}${o.date&&o.date!==x.key?'・'+esc(o.date)+' 実施':''}</i></span><h2>${esc(x.title||'（授業名未登録）')}</h2>
+      ${(o.kw||[]).length?`<div class="kw">${o.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}
+      <div class="lsteps">${step('01','学習ポイント','lp1',pts.length?pts.length+'項目':'準備中')}${step('02','オリジナル演習','lp2',orig.length+'問')}${step('03','過去問','lp3',past.length+'問')}</div></header>
+    <section class="lsec" id="lp1"><h3><b>01</b>学習ポイント<small>スライドの要点</small></h3>
+      ${pts.length?`<div class="pts">${pts.map((p,j)=>`<article><h4><span>${String(j+1).padStart(2,'0')}</span>${esc(p.h)}</h4><ul>${(p.b||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul></article>`).join('')}</div>`:'<p class="sub">この回の学習ポイントはまだ書かれていません。</p>'}</section>
+    <section class="lsec" id="lp2"><h3><b>02</b>オリジナル演習問題<small>講義スライドから作った問題</small></h3>
+      ${orig.length?`<div class="lstat"><span><b>${orig.length}</b>問</span><span>習得 <b>${om}</b>/${orig.length}</span><span>正答率 <b>${rate(orig)}</b></span>${ofresh?`<span>未着手 <b>${ofresh}</b>問</span>`:''}</div>
+      <div class="pbar"><i style="width:${pctOf(om,orig.length)}%"></i></div>
+      ${us.length>1?`<div class="uchips">${us.map(u=>{const uq=orig.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(x.key)}" data-u="${esc(u)}">${esc(unitLabel(u))} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div>`:''}
+      <div class="acts"><a class="btn pri" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-orig="1">この回の演習を始める</a>${odue?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${odue}問</a>`:''}</div>`:'<p class="sub">この回の演習問題はまだありません。</p>'}</section>
+    <section class="lsec" id="lp3"><h3><b>03</b>過去問<small>この回の範囲から出た問題</small></h3>
+      ${past.length?`<div class="lstat">${exN?`<span>定期試験 <b>${exN}</b>問<em>${yrs.join('・')}年度</em></span>`:''}${kN?`<span>${exN?'その他（国試など）':'過去問・国試'} <b>${kN}</b>問</span>`:''}${hot?`<span class="hot">3年以上出題 <b>${hot}</b>問</span>`:''}<span>習得 <b>${pm}</b>/${past.length}</span></div>
+      <div class="pbar"><i style="width:${pctOf(pm,past.length)}%"></i></div>
+      <div class="acts"><button class="btn pri" data-act="start" data-ex="${esc(lexId)}" data-mode="learn">一問ずつ解く</button><button class="btn" data-act="start" data-ex="${esc(lexId)}" data-mode="test">本番形式</button>${lw.length?`<button class="btn ng" data-act="start" data-ex="${esc(lexId)}" data-mode="learn" data-ids="last">前回の間違い ${lw.length}問</button>`:''}</div>
+      ${last?`<p class="meta" style="margin:10px 0 0">前回 ${last.score}/${last.total}（${fmtD(last.t)}）</p>`:''}
+      <ol class="plist">${past.slice().sort((a,b)=>(b.years||[]).length-(a.years||[]).length).slice(0,40).map(q=>{const p=st(q);return `<li class="${p?(p.ok?'ok':'ng'):''}"><button data-act="start" data-ex="${esc(lexId)}" data-mode="learn" data-one="${esc(q.id)}" title="この問題だけ解く"><span class="pt">${esc(q.year?(q.years&&q.years.length>1?q.years.join('・'):q.year)+'年度':q.src||'')}</span><span class="pq">${esc(q.q)}</span>${q.years&&q.years.length>=3?`<span class="freq">${q.years.length}回</span>`:''}</button></li>`}).join('')}</ol>`
+      :`<p class="sub">${(o.pu||[]).length?'対応する過去問はまだありません。':'この回に対応する過去問はまだ登録されていません。過去問のデータを足して、data/lectures.js の pu に単元名を書くとここに並びます。'}</p>`}</section>
+    <div class="lpager">${i>0?`<a class="btn" href="${subjHash(curS,'lec',ls[i-1].key)}">← ${esc(ls[i-1].key)}</a>`:'<span></span>'}${i<ls.length-1?`<a class="btn" href="${subjHash(curS,'lec',ls[i+1].key)}">${esc(ls[i+1].key)} →</a>`:''}</div>
+  </div></div>`}
 
 /* ---------- drill ---------- */
 let dr={lec:'',unit:'',past:false,review:false},cur=null,order=[],sel=new Set(),done=false,numVal='',lastOk=false,popId=null;
-const pool=()=>bank().filter(q=>q.s===curS&&(!dr.lec||lecOf(q)===dr.lec)&&(!dr.unit||q.u===dr.unit)&&(!dr.past||isPast(q)));
+const pool=()=>bank().filter(q=>q.s===curS&&(!dr.lec||lecOf(q)===dr.lec)&&(!dr.unit||q.u===dr.unit)&&(!dr.past||isPast(q))&&(!dr.orig||!isPast(q)));
 const pickNext=excl=>{let p=pool();if(dr.review)p=p.filter(weak);return pickFrom(p,excl)};
 function renderDrillFilters(){const subjAll=bank().filter(q=>q.s===curS),ls=lecturesOf(curS);if(dr.lec&&!ls.some(x=>x.key===dr.lec))dr.lec='';
   const lsel=$('#dLec');lsel.hidden=ls.length<2&&!dr.lec;lsel.innerHTML=`<option value="">すべての授業回</option>`+ls.map(x=>`<option value="${esc(x.key)}"${x.key===dr.lec?' selected':''}>${esc(x.key+(x.title?' '+x.title:''))}（${x.qs.length}）</option>`).join('');
@@ -718,7 +809,7 @@ let xConfirm=false;
 const xq=()=>EXQ[run.ids[run.i]];
 function startRun(exId,mode,ids){const e=exById(exId);if(!e)return;run={ex:exId,mode,ids:ids&&ids.length?ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},fin:false,t:Date.now(),sub:!!(ids&&ids.length)};xConfirm=false;saveLocal();
   const h=subjHash(e.s,'past',exId);if(location.hash===h)route();else location.hash=h}
-const xlab=(e,q)=>e.virtual?`${q.year}年度 問${q.n}`:`問${q.n}`;
+const xlab=(e,q)=>e.virtual?(q.year?`${q.year}年度 問${q.n}`:String(q.src||'')):`問${q.n}`;
 function renderExam(){const el=$('#p-exam'),e=exById(R.x);
   if(!e||e.s!==curS){el.innerHTML=`<div class="empty"><h2>この過去問は見つかりません</h2><p><a class="btn" href="${subjHash(curS,'past')}">過去問の一覧へ</a></p></div>`;return}
   if(!run||run.ex!==e.id||!run.ids.length||run.ids.some(id=>!EXQ[id])){run={ex:e.id,mode:'learn',ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},fin:false,t:Date.now(),sub:false};saveLocal()}
@@ -738,7 +829,7 @@ function renderExam(){const el=$('#p-exam'),e=exById(R.x);
     <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${sampleFn?'<button class="btn" data-act="xask">AIにくわしく聞く</button>':''}</div>`}
   else if(learn){foot=`<div class="acts">${need>1?`<button class="btn pri" data-act="xcheck" ${mine.length!==need?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="xnext">${last?'結果を見る':'あとで解く'}</button></div>`}
   else{foot=`<div class="acts"><button class="btn" data-act="xprev" ${run.i===0?'disabled':''}>← 前へ</button>${last?`<button class="btn pri" data-act="xfin">${xConfirm&&un?`未回答が${un}問あります。採点する`:'採点する'}</button>`:`<button class="btn pri" data-act="xnext">次へ →<kbd>Enter</kbd></button>`}</div>`}
-  el.innerHTML=`<div class="xbar"><a class="btn sm" href="${subjHash(curS,'past')}">← 一覧</a><div class="xt"><b>${esc(e.title)}</b><span>${learn?'一問ずつ答え合わせ':'本番形式（最後にまとめて採点）'}${run.sub?'・選んだ問題だけ':''}</span></div>
+  el.innerHTML=`<div class="xbar"><a class="btn sm" href="${e.back||subjHash(curS,'past')}">← ${e.back?'授業回へ':'一覧'}</a><div class="xt"><b>${esc(e.title)}</b><span>${learn?'一問ずつ答え合わせ':'本番形式（最後にまとめて採点）'}${run.sub?'・選んだ問題だけ':''}</span></div>
       <div class="xprog"><span>${answered}/${run.ids.length}</span><div><i style="width:${pctOf(answered,run.ids.length)}%"></i></div></div>
       <button class="btn sm${learn?'':' pri'}" data-act="xfin">${xConfirm&&un?`未回答${un}問。採点する`:learn?'終了して結果を見る':'採点する'}</button></div>
     <div class="nbs" aria-label="問題番号">${nav}</div>
@@ -762,7 +853,7 @@ function resultHTML(e){const res=run.res||{},ids=run.ids,score=ids.filter(id=>re
     return `<details class="rv ${ok?'ok':'ng'}"><summary><span class="mk" aria-label="${ok?'正解':'不正解'}">${ok?'○':'×'}</span><b class="num">${esc(xlab(e,q))}</b><span class="u">${esc(q.u||'')}</span><span class="qs">${esc(q.q)}</span>${a.length?'':'<span class="un">未回答</span>'}</summary>
       <div class="rvb"><p class="qtext">${esc(q.q)}</p><ol class="choices">${q.ch.map((c,ci)=>`<li class="rc ${ans.includes(ci)?'right':a.includes(ci)?'wrong':''}"><b>${ci+1}</b><span>${esc(c)}</span>${a.includes(ci)?'<em>あなたの解答</em>':''}</li>`).join('')}</ol>
       <div class="exp"><h3>解説</h3><p>${esc(q.x||'解説は登録されていません。')}</p>${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}</div></div></details>`}).join('');
-  return `<div class="xbar"><a class="btn sm" href="${subjHash(curS,'past')}">← 一覧</a><div class="xt"><b>${esc(e.title)}</b><span>結果</span></div></div>
+  return `<div class="xbar"><a class="btn sm" href="${e.back||subjHash(curS,'past')}">← ${e.back?'授業回へ':'一覧'}</a><div class="xt"><b>${esc(e.title)}</b><span>結果</span></div></div>
   <div class="rhero"><span class="ring" style="--p:${p};--c2:${SN[curS].c2}"><b>${p}<small>%</small></b></span><div><h2>${run.mode==='test'?'本番形式':'一問ずつ'}${run.sub?'・選んだ問題だけ':''}</h2><div class="big">${score}<small> / ${ids.length}</small></div><p>${p>=80?'よくできています。間違えた問題だけ解き直して仕上げましょう。':p>=60?'あと少し。下の一覧で間違えたところを確かめましょう。':'まずは間違えた問題の解説を読んで、一問ずつ解き直しましょう。'}</p></div></div>
   <div class="acts" style="margin:0 0 24px">${wrong.length?`<button class="btn pri" data-act="start" data-ex="${esc(e.id)}" data-mode="learn" data-ids="wrong">間違えた${wrong.length}問を解き直す</button>`:''}<button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="learn">一問ずつもう一度</button><button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="test">本番形式でもう一度</button></div>
   <div class="two"><div class="panel"><h2>単元ごとの正答</h2><ul class="ubars">${units.map(o=>`<li><span>${esc(o.u)}</span><span class="pbar"><i style="width:${pctOf(o.k,o.n)}%"></i></span><b>${o.k}/${o.n}</b></li>`).join('')}</ul></div>
@@ -831,10 +922,11 @@ const ACT={
   drillrv:(b,e)=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr={lec:'',unit:'',past:false,review:true};cur=null},
   drillpast:()=>{dr={lec:'',unit:'',past:true,review:false};cur=null},
   dunit:b=>{dr={lec:b.dataset.l||'',unit:b.dataset.u||'',past:false,review:false};cur=null},
-  dlec:b=>{dr={lec:b.dataset.l,unit:'',past:false,review:b.dataset.rv==='1'};cur=null},
-  start:b=>{let ids=null;const ex=b.dataset.ex;
+  dlec:b=>{dr={lec:b.dataset.l,unit:'',past:false,review:b.dataset.rv==='1',orig:b.dataset.orig==='1'};cur=null},
+  jump:(b,e)=>{e.preventDefault();const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
+  start:b=>{let ids=null;const ex=b.dataset.ex;exById(ex);
     if(b.dataset.ids==='wrong'&&run&&run.res)ids=run.ids.filter(id=>!run.res[id]);
-    if(b.dataset.ids==='last'){const l=att[ex]||[];ids=l.length?l[l.length-1].wrong.filter(id=>EXQ[id]):null}
+    if(b.dataset.one)ids=[b.dataset.one];if(b.dataset.ids==='last'){const l=att[ex]||[];ids=l.length?l[l.length-1].wrong.filter(id=>EXQ[id]):null}
     startRun(ex,b.dataset.mode,ids)},
   unitrun:()=>{const u=$('#xUnit');if(u)startRun(curS+'~u~'+u.value,'learn')},
   xch:b=>xChoose(+b.dataset.ci),xcheck:()=>xCheck(),xnext:()=>xNext(),xprev:()=>xGo(run.i-1),xnav:b=>xGo(+b.dataset.i),xfin:()=>xFinish(false),
@@ -844,9 +936,9 @@ const ACT={
   gadd:b=>{const q=gen[+b.dataset.i];if(q){gen=gen.filter(x=>x!==q);addCustom(q);renderGen();$('#gMsg').textContent='追加しました。'}},
   gall:()=>{const k=gen.length;gen.forEach(q=>{custom.push(q);remote('custom',q.id,q)});gen=[];saveLocal();renderCustom();renderGen();$('#gMsg').textContent=k+'問を追加しました。'}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
-$('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';popId=null;renderDrillFilters();showQ(pickNext())});
+$('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dUnit').addEventListener('change',e=>{dr.unit=e.target.value;popId=null;renderDrillFilters();showQ(pickNext())});
-$('#dPast').onclick=()=>{dr.past=!dr.past;popId=null;renderDrillFilters();showQ(pickNext())};
+$('#dPast').onclick=()=>{dr.past=!dr.past;dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())};
 $('#dRv').onclick=()=>{dr.review=!dr.review;popId=null;renderDrillFilters();showQ(pickNext())};
 $('#qcard').addEventListener('input',e=>{if(e.target.id==='numIn')numVal=e.target.value});
 $('#qcard').addEventListener('keydown',e=>{if(e.target.id==='numIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
