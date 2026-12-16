@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>薬学2年 4学期テスト対策</title>
-<meta name="claude:search" content="薬学部2年4学期の定期試験対策サイト。ホーム画面から薬理学2・生物有機化学2・分析物理化学5・薬物動態学1の4科目を選び、科目ごとに独立して演習できる。講義資料や国試から作った演習問題を単元別に解くモードと、定期試験の過去問を年度ごとに本番と同じ番号順で解いて採点する過去問演習モードを分けている。薬理学2は2021〜2025年度の過去問5年分を収録し、何年も続けて出ている頻出問題だけを解いたり、年度をまたいで単元別に解いたりできる。間違えた問題は間隔をあけて出し直し、習得した問題は錠剤のPTPシートのポケットがカプセルで埋まる絵で示す。">
+<title>Pharm for test 2-4</title>
+<meta name="claude:search" content="Pharm for test 2-4。薬学部2年4学期の定期試験対策サイト。薬理学2・生物有機化学2・分析物理化学5・薬物動態学1の4科目を、授業回ごとに「学習ポイントを読む → 演習問題を解く → 過去問を解く」の順で進める。ステム（薬の名前の語尾）・pKa・計算式・相互作用・トランスポーターなどは「テーマ別まとめ」で回をまたいで整理している。薬理学2は2021〜2025年度の過去問5年分を収録。暗記シートで重要語を隠せる。間違えた問題は間隔をあけて出し直す。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -463,10 +463,100 @@ code{font-size:.9em;color:var(--cyan)}
   .plist button{grid-template-columns:1fr auto}
   .plist .pq{grid-column:1/-1;white-space:normal}
 }
+
+/* home cards: stretched main link + direct links */
+.hero h1{font-size:clamp(27px,7.4vw,64px);letter-spacing:.01em;font-family:"Orbitron","Zen Kaku Gothic New",sans-serif;line-height:1.15}
+.flow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 26px;padding:0;list-style:none;font-weight:700}
+.flow li{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--card);border:1px solid var(--line);clip-path:var(--cut-s)}
+.flow li b{font-family:"Orbitron",sans-serif;color:var(--cyan)}
+a.sc-n{color:#fff;text-decoration:none}
+a.sc-n::after{content:"";position:absolute;inset:0}
+.ring{grid-row:1/3}
+.sc-go{flex-wrap:wrap;position:relative;z-index:1}
+.sc-go a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:9px 14px;min-height:42px;background:rgba(3,8,22,.7);border:1px solid color-mix(in srgb,var(--c2) 40%,transparent);clip-path:var(--cut-s)}
+.sc-go a.main{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c2) 60%,#7c3aed));color:#fff;border-color:transparent}
+.sc-go a:hover{border-color:var(--c2);color:#fff}
+.sc-go small{opacity:.75;font-weight:500;margin-left:3px}
+
+/* subject top: one row per lecture */
+.sect{margin:0 0 30px}
+.sect>h2{font-size:19px;margin:0 0 4px}
+.sect>.sub{margin:0 0 14px}
+.lrows{display:grid;gap:12px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:18px 20px;background:linear-gradient(135deg,rgba(16,16,16,.95),rgba(12,19,38,.9));border:1px solid var(--line);border-left:3px solid var(--c2);clip-path:var(--cut)}
+.lrow h3{margin:0;font-size:18px;line-height:1.4}
+.lrow h3 span{color:var(--c2);margin-right:10px}
+.lrow .lm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mute);max-width:340px}
+.lrow .lm .pbar{flex:1;height:5px;margin:0;display:block}
+.lrow .go{display:flex;flex-wrap:wrap;gap:8px}
+.lrow .go .btn small{opacity:.8;font-weight:500;margin-left:4px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tgrid a{display:grid;gap:4px;padding:15px 18px;background:var(--panel);border:1px solid #1e293b;border-left:3px solid color-mix(in srgb,var(--c2) 60%,transparent);clip-path:var(--cut-s);color:var(--ink);text-decoration:none}
+.tgrid a:hover{border-color:var(--c2)}
+.tgrid b{font-size:16px}
+.tgrid span{font-size:13.5px;color:var(--mute);line-height:1.6}
+
+/* reading pages */
+.lechead{margin-bottom:12px}
+.lechead .kw{margin-bottom:0}
+.lsteps{position:sticky;top:60px;z-index:5;margin:0 0 16px;background:#050711;padding:8px 0}
+.lsteps a{background:var(--panel);display:flex;gap:10px}
+.lsteps b{font-size:18px;grid-row:auto}
+.lsteps small{margin-left:auto}
+.lsteps a[aria-current=page]{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c2) 60%,#7c3aed));border-color:transparent;color:#fff}
+.lsteps a[aria-current=page] b,.lsteps a[aria-current=page] small{color:#fff}
+.ptbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.ptbar .sub{margin:0}
+.toc{margin:0 0 16px;border:1px solid #1e293b;background:rgba(3,8,22,.55);padding:10px 16px}
+.toc summary{cursor:pointer;font-weight:700;min-height:28px}
+.toc ol{margin:8px 0 4px;padding-left:1.8em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;padding:3px 0;font-size:14.5px}
+.toc li::marker{color:var(--c2)}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--c2);text-decoration:underline}
+.pts article{scroll-margin-top:136px}
+.pts article.hit{border-color:var(--c2);box-shadow:0 0 22px color-mix(in srgb,var(--c2) 30%,transparent)}
+.pts h4{font-size:17px}
+.pts .tw{overflow-x:auto;margin:10px 0}
+.pts ul+.tw{margin-top:12px}
+.pts table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65}
+.pts th,.pts td{border:1px solid #243049;padding:7px 11px;text-align:left;vertical-align:top;min-width:5.5em}
+.pts th{background:color-mix(in srgb,var(--c2) 14%,#0b1224);color:#fff;font-weight:700;white-space:nowrap}
+.pts td:first-child{background:rgba(148,163,184,.06)}
+.pts td b{color:#fff;font-weight:700}
+.pts .warn{margin:10px 0 0;padding:9px 14px;background:rgba(180,83,9,.2);border-left:3px solid #fbbf24;font-size:14.5px;line-height:1.7}
+.pts .warn strong{color:#fde68a;margin-right:8px}
+.pts .rel{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--c2);text-decoration:none}
+.pts .rel:hover{text-decoration:underline}
+.hideb .pts :is(li,td,.warn) b:not(.show){color:transparent;background:#9f1239;border-radius:2px;cursor:pointer;user-select:none}
+.hideb .pts :is(li,td,.warn) b.show{color:#fecdd3}
+.lnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stabs{overflow-x:auto}.stabs a{flex:none;white-space:nowrap}
+.hero h1 em{white-space:nowrap}
+.bar .lnk{flex:none}
+.bar .crumb{min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.crumb i{margin:0 6px}
+.lecmain{min-width:0}
+.flow{margin-top:18px}
+.pts h4 span{font-size:14px}
+@media (max-width:860px){
+  .lrow{grid-template-columns:minmax(0,1fr)}
+  .stabs a{padding:10px 12px}
+  .tgrid{grid-template-columns:minmax(0,1fr)}
+  .toc ol{columns:1}
+  .lsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;top:56px}
+  .lsteps a{flex-direction:column;gap:0;padding:7px 4px;text-align:center;align-items:center}
+  .lsteps b{display:none}
+  .lsteps small{margin:0}
+  .pts article{padding:13px 13px}
+  .pts table{font-size:13.5px}
+  .pts th,.pts td{padding:6px 8px}
+}
 </style>
 <script>
 window.QB={sets:{},exams:{},lec:{},files:[],
-  lecx:{},
+  lecx:{},top:{},
+  topic:function(k,key,t,o){(this.top[k]=this.top[k]||[]).push(Object.assign({key:key,title:t},o||{}))},
   lecture:function(k,key,t,o){(this.lec[k]=this.lec[k]||{})[key]=t;(this.lecx[k]=this.lecx[k]||{})[key]=o||{}},
   add:function(k,a){(this.sets[k]=this.sets[k]||[]).push.apply(this.sets[k],a)},
   exam:function(k,e){(this.exams[k]=this.exams[k]||[]).push(e)}};
@@ -474,7 +564,7 @@ window.QB={sets:{},exams:{},lec:{},files:[],
 <script src="data/manifest.js"></script>
 </head><body>
 <header class="bar band"><div class="wrap">
-  <a class="brand" href="#/" aria-label="ホームへ"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11.3 6.5v13L15 28 3.7 21.5v-13z" fill="none" stroke="#7ea2ff" stroke-width="2.2"/><circle cx="15" cy="15" r="5" fill="none" stroke="#ff7a63" stroke-width="2.2"/></svg><span>YAKUGAKU 2-4</span></a>
+  <a class="brand" href="#/" aria-label="ホームへ"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11.3 6.5v13L15 28 3.7 21.5v-13z" fill="none" stroke="#7ea2ff" stroke-width="2.2"/><circle cx="15" cy="15" r="5" fill="none" stroke="#ff7a63" stroke-width="2.2"/></svg><span>Pharm for test 2-4</span></a>
   <nav class="crumb" id="crumb" aria-label="現在地"></nav>
   <span class="sp"></span>
   <a class="lnk" href="#/make">問題を足す</a>
@@ -484,22 +574,20 @@ window.QB={sets:{},exams:{},lec:{},files:[],
 
 <section id="v-home" class="view" hidden>
   <div class="hero band"><div class="wrap">
-    <p class="kick">PHARMACY · YEAR 2 · TERM 4</p>
-    <h1>4学期<br><em>テスト対策</em></h1>
-    <p class="lead">科目を選んで、演習問題と過去問をそれぞれ解こう。間違えた問題は、日をあけて出し直します。</p>
-    <div class="hk" id="hk"></div>
-    <p class="lbl">SUBJECTS</p>
+    <h1>Pharm for <em>test 2-4</em></h1>
+    <p class="lead">薬学部2年4学期のテスト対策。科目を選んで、授業回ごとに次の順で進めます。</p>
+    <ol class="flow"><li><b>1</b>学習ポイントを読む</li><li><b>2</b>演習問題を解く</li><li><b>3</b>過去問を解く</li></ol>
     <div class="subjects" id="subjects"></div>
   </div></div>
   <div class="wrap band home2">
     <div class="panel"><h2>今日の復習</h2><div id="todo"></div></div>
-    <div class="panel"><h2>資料を足すとき</h2><p class="sub" style="margin:0">問題データは <code>data</code> フォルダにあり、読み込むファイルは <code>data/manifest.js</code> の一覧で決まります。新しいファイルを置いて一覧に1行足すと、ホームと科目のページに自動で出ます。授業中にさっと足したいときは「問題を足す」から入力できます。</p></div>
+    <div class="panel"><h2>これまでの記録</h2><div class="hk" id="hk" style="margin:12px 0 0"></div></div>
   </div>
 </section>
 
 <section id="v-subj" class="view" hidden>
   <div class="shead band"><div class="wrap">
-    <p class="en" id="sEn"></p><h1 id="sName"></h1>
+    <h1 id="sName"></h1>
     <div class="skpi" id="sKpi"></div>
     <nav class="stabs" id="stabs" aria-label="モード"></nav>
   </div></div>
@@ -511,6 +599,7 @@ window.QB={sets:{},exams:{},lec:{},files:[],
         <select id="dUnit" aria-label="単元"></select>
         <button class="chip" id="dPast" aria-pressed="false">過去問・国試だけ <small id="dPastN"></small></button>
         <button class="chip rv" id="dRv" aria-pressed="false">復習待ちだけ <small id="dRvN"></small></button>
+        <a class="chip" id="dCards">暗記カードで見る</a>
       </div>
       <div class="grid">
         <article class="card" id="qcard" aria-live="polite"></article>
@@ -523,6 +612,7 @@ window.QB={sets:{},exams:{},lec:{},files:[],
       </div>
     </div>
     <div id="p-lec" class="pane"></div>
+    <div id="p-topic" class="pane"></div>
     <div id="p-past" class="pane"></div>
     <div id="p-exam" class="pane"></div>
     <div id="p-cards" class="pane"><div class="fcwrap" id="fc"></div></div>
@@ -557,6 +647,7 @@ window.QB={sets:{},exams:{},lec:{},files:[],
         <div id="gOut"></div>
       </div>
     </div>
+    <div class="panel"><h2>資料をまとめて足すとき</h2><p class="sub" style="margin:0">問題や学習ポイントは <code>data</code> フォルダのファイルに入っています。新しいファイルを置いて <code>data/manifest.js</code> の一覧に1行足すと、ホームと科目のページに自動で出ます。学習ポイントは <code>lectures.js</code>、テーマ別まとめは <code>topics.js</code> です。</p></div>
     <div class="panel"><h2>自作の問題 <span id="cCount" class="meta"></span></h2><ul class="clist" id="clist"></ul></div>
   </div>
 </section>
@@ -618,7 +709,7 @@ function exById(id){for(const s of SUBJ){const l=EXAMS[s.k]||[];const e=l.find(x
     if(id===s.k+'~freq'){const qs=uniqLatest(l).filter(q=>q.years.length>=3).sort((a,b)=>b.years.length-a.years.length);return qs.length?{id,s:s.k,virtual:true,title:'頻出問題',qs}:null}
     const pre=s.k+'~u~';if(id.startsWith(pre)){const u=id.slice(pre.length);const qs=uniqLatest(l).filter(q=>q.u===u);return qs.length?{id,s:s.k,virtual:true,title:u+'（全年度）',qs}:null}
     const lp=s.k+'~l~';if(id.startsWith(lp)){const key=id.slice(lp.length),x=lecturesOf(s.k).find(o=>o.key===key);if(!x)return null;const qs=lecPast(s.k,x);qs.forEach(q=>{EXQ[q.id]=q});
-      return qs.length?{id,s:s.k,virtual:true,title:key+' '+(x.title||'')+'の過去問',qs,back:subjHash(s.k,'lec',key)}:null}}
+      return qs.length?{id,s:s.k,virtual:true,title:key+' '+(x.title||'')+'の過去問',qs,back:subjHash(s.k,'lec',key)+'/3'}:null}}
   return null}
 const bank=()=>BUILT.concat(custom);
 /* 授業回：q.l があればそれ、なければ出典「第N回講義」「12/8講義」、単元「第N回 〜」から読み取る */
@@ -652,7 +743,8 @@ const pctOf=(a,b)=>b?Math.round(a/b*100):0;
 let R={v:''},curS='';
 function parse(){const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
   if(p[0]==='make')return{v:'make'};
-  if(SN[p[0]])return{v:'subj',s:p[0],m:['lec','drill','past','cards','stats'].includes(p[1])?p[1]:'top',x:(p[1]==='past'||p[1]==='lec')&&p[2]||''};
+  if(SN[p[0]])return{v:'subj',s:p[0],m:['lec','topic','drill','past','cards','stats'].includes(p[1])?p[1]:'top',x:['past','lec','topic'].includes(p[1])&&p[2]||'',
+    t:p[1]==='lec'&&['2','3'].includes(p[3])?+p[3]:1,j:p[1]==='lec'?p[4]||'':p[1]==='topic'?p[3]||'':''};
   return{v:'home'}}
 const subjHash=(s,m,x)=>'#/'+s+(m&&m!=='top'?'/'+m:'')+(x?'/'+encodeURIComponent(x):'');
 function route(){const prev=R;R=parse();
@@ -669,77 +761,120 @@ function route(){const prev=R;R=parse();
     if(pane==='top')renderTopPane();
     else if(pane==='drill'){renderDrillFilters();if(!cur||cur.s!==curS)showQ(pickNext());else{renderQ();renderSheet()}}
     else if(pane==='lec')renderLec();
+    else if(pane==='topic')renderTopic();
     else if(pane==='past')renderPast();
     else if(pane==='exam'){xConfirm=false;renderExam()}
     else if(pane==='cards'){if(!fq||fq.s!==curS)showCard(pickCard());else renderCard()}
     else if(pane==='stats')renderStats()}
-  if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x)window.scrollTo(0,0)}
-const MODES=[['top','概要'],['lec','授業の復習'],['drill','演習問題'],['past','過去問'],['cards','暗記カード'],['stats','成績']];
-function renderCrumb(){let h='';if(R.v==='subj'){const s=SN[R.s];h=`<i>/</i><a href="#/${s.k}">${esc(s.n)}</a>`;if(R.m!=='top'){const m=MODES.find(x=>x[0]===R.m);h+=`<i>/</i>${R.x?`<a href="${subjHash(R.s,R.m)}">${esc(m[1])}</a><i>/</i>${esc(R.m==='lec'?R.x:'')}`.replace(/<i>\/<\/i>$/,''):esc(m[1])}`}}else if(R.v==='make')h='<i>/</i>問題を足す';$('#crumb').innerHTML=h}
+  const hit=R.j&&document.getElementById('pt-'+R.j);
+  if(hit){hit.classList.add('hit');hit.scrollIntoView({block:'start'})}
+  else if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x||prev.t!==R.t)window.scrollTo(0,0)}
+const MODES=[['top','授業回'],['topic','テーマ別まとめ'],['drill','演習問題'],['past','過去問'],['stats','成績']];
+const MNAME=Object.assign(Object.fromEntries(MODES),{cards:'暗記カード',top:''});
+function renderCrumb(){let h='';
+  if(R.v==='subj'){const s=SN[R.s],tp=R.m==='topic'&&R.x&&topicsOf(R.s).find(t=>t.key===R.x),
+      leaf=R.m==='lec'?R.x:R.x?`<a href="${subjHash(R.s,R.m)}">${MNAME[R.m]}</a>`+(tp?'<i>/</i>'+esc(tp.title):''):MNAME[R.m];
+    h=`<i>/</i><a href="#/${s.k}">${esc(s.n)}</a>`+(leaf?'<i>/</i>'+(R.m==='lec'?esc(leaf):leaf):'')}
+  else if(R.v==='make')h='<i>/</i>問題を足す';
+  $('#crumb').innerHTML=h}
 
 /* ---------- home ---------- */
 function renderHome(){const all=SUBJ.map(s=>subjStats(s.k));const td=day.d===todayKey()?day:{n:0,k:0};
   const tot=all.reduce((a,x)=>a+x.tot,0),m=all.reduce((a,x)=>a+x.m,0),due=all.reduce((a,x)=>a+x.due,0);
   $('#hk').innerHTML=[[td.n,'今日解いた問題'],[td.n?pctOf(td.k,td.n)+'%':'—','今日の正答率'],[m+'<small style="font-size:16px;opacity:.6"> / '+tot+'</small>','習得'],[due,'復習待ち']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   $('#subjects').innerHTML=SUBJ.map((s,i)=>{const x=all[i],p=pctOf(x.m,x.tot);
-    return `<a class="sc" href="#/${s.k}" style="--c:${s.c};--c2:${s.c2}"><span class="sc-en">${esc(s.en)}</span><span class="sc-n">${esc(s.n)}</span>
+    const ls=lecturesOf(s.k),tn=topicsOf(s.k).length;
+    return `<article class="sc" style="--c:${s.c};--c2:${s.c2}"><a class="sc-n" href="#/${s.k}">${esc(s.n)}</a>
       <span class="ring" style="--p:${p}"><b>${p}<small>%</small></b><span>習得</span></span>
-      <span class="sc-meta"><span><b>${x.d}</b>演習問題</span><span><b>${x.y}</b>年分の過去問</span>${x.due?`<span><b>${x.due}</b>復習待ち</span>`:''}</span>
-      <span class="sc-go"><span>演習問題</span><span>${x.y?'過去問演習':'過去問（準備中）'}</span></span></a>`}).join('');
+      <span class="sc-meta">${ls.length?`<span>${esc(ls[0].key)}${ls.length>1?'〜'+esc(ls[ls.length-1].key):''}の授業</span>`:''}${x.due?`<span><b>${x.due}</b>復習待ち</span>`:''}</span>
+      <span class="sc-go"><a class="main" href="#/${s.k}">授業回<small>${ls.length}回</small></a>${tn?`<a href="${subjHash(s.k,'topic')}">テーマ別まとめ<small>${tn}</small></a>`:''}<a href="${subjHash(s.k,'drill')}">演習<small>${x.d}問</small></a>${x.y?`<a href="${subjHash(s.k,'past')}">過去問<small>${x.y}年分</small></a>`:''}</span></article>`}).join('');
   const todo=SUBJ.map((s,i)=>[s,all[i].due]).filter(x=>x[1]);
   const r=run&&!run.fin&&exById(run.ex);
-  $('#todo').innerHTML=(r?`<div class="resume" style="--c:${SN[r.s].c};--c2:${SN[r.s].c2}"><p>解きかけ：<b>${esc(SN[r.s].n)}　${esc(r.title)}</b>（${run.i+1} / ${run.ids.length}）</p><a class="btn pri sm" href="${subjHash(r.s,'past',r.id)}">続きから</a></div>`:'')+
+  const lp=lastPage();
+  $('#todo').innerHTML=(lp?`<div class="resume" style="--c:${SN[lp.s].c};--c2:${SN[lp.s].c2}"><p>前回読んだページ：<b>${esc(SN[lp.s].n)}　${esc(lp.l)}</b></p><a class="btn pri sm" href="${esc(lp.h)}">開く</a></div>`:'')+(r?`<div class="resume" style="--c:${SN[r.s].c};--c2:${SN[r.s].c2}"><p>解きかけ：<b>${esc(SN[r.s].n)}　${esc(r.title)}</b>（${run.i+1} / ${run.ids.length}）</p><a class="btn pri sm" href="${subjHash(r.s,'past',r.id)}">続きから</a></div>`:'')+
     (todo.length?`<ul class="units">${todo.map(([s,n])=>`<li><span><a href="#/${s.k}/drill" data-act="drillrv" data-s="${s.k}">${esc(s.n)}</a></span><span>${n}問</span></li>`).join('')}</ul>`:'<p class="sub" style="margin:0">いま復習待ちの問題はありません。科目を選んで新しい問題に進みましょう。</p>')}
 
 /* ---------- subject head + top ---------- */
 function setColors(el,s){el.style.setProperty('--c',s.c);el.style.setProperty('--c2',s.c2)}
 function renderSubjHead(){const s=SN[curS],x=subjStats(curS);setColors($('#v-subj'),s);
-  $('#sEn').textContent=s.en;$('#sName').textContent=s.n;
-  $('#sKpi').innerHTML=[[x.d+'問','演習問題'],[x.y+'年分','過去問'],[x.m+' / '+x.tot,'習得'],[x.due+'問','復習待ち'],[rate(x.all),'正答率']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
-  const act=R.m;$('#stabs').innerHTML=MODES.map(([m,l])=>`<a href="${subjHash(curS,m)}"${act===m?' aria-current="page"':''}>${l}</a>`).join('')}
-const ICON_DRILL='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="8" width="22" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 8v10" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 13h8.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".35"/></svg>';
-const ICON_PAST='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 2.5h10l5 5v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 12h7M10 16h7M10 20h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  $('#sName').textContent=s.n;$('#dCards').href=subjHash(curS,'cards');
+  $('#sKpi').innerHTML=[[x.m+' / '+x.tot,'習得'],[x.due+'問','復習待ち'],[rate(x.all),'正答率']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+  const act=R.m==='lec'?'top':R.m==='cards'?'drill':R.m;$('#stabs').innerHTML=MODES.map(([m,l])=>`<a href="${subjHash(curS,m)}"${act===m?' aria-current="page"':''}>${l}</a>`).join('')}
 function resumeHTML(){const r=run&&!run.fin&&exById(run.ex);if(!r||r.s!==curS)return'';return `<div class="resume"><p>解きかけの過去問があります：<b>${esc(r.title)}</b>（${run.mode==='test'?'本番形式':'一問ずつ'}・${run.i+1} / ${run.ids.length}）</p><a class="btn pri sm" href="${subjHash(curS,'past',r.id)}">続きから</a></div>`}
-function renderTopPane(){const x=subjStats(curS),d=bank().filter(q=>q.s===curS),us=unitsOf(d);
-  $('#p-top').innerHTML=resumeHTML()+`<div class="modes">
-    <a class="mode" href="${subjHash(curS,'drill')}"><span class="mi">${ICON_DRILL}</span><span class="mk">Practice</span><span class="mt">演習問題</span><span class="md">講義資料・国試から作った問題を単元ごとに。選択肢は毎回並べ替え、間違えた問題は日をあけて出し直します。</span><span class="mn"><b>${x.d}</b>問</span><span class="arrow" aria-hidden="true">→</span></a>
-    <a class="mode" href="${subjHash(curS,'past')}"><span class="mi">${ICON_PAST}</span><span class="mk">Past exams</span><span class="mt">過去問演習</span><span class="md">${x.y?'定期試験を年度ごとに、本番と同じ番号順で。一問ずつ答え合わせも、最後にまとめて採点もできます。':'この科目の過去問はまだ登録されていません。データを足すとここから解けます。'}</span><span class="mn"><b>${x.y}</b>年分${x.y?`<span class="meta" style="font-weight:500">（重複を除いて${x.eq}問）</span>`:''}</span><span class="arrow" aria-hidden="true">→</span></a>
-  </div>
-  <div class="minor"><a class="btn" href="${subjHash(curS,'cards')}">暗記カードでおさらい</a><a class="btn" href="${subjHash(curS,'stats')}">成績を見る</a>${x.due?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="drillrv" data-s="${curS}">復習待ち ${x.due}問を解く</a>`:''}</div>
-  ${(()=>{const ls=lecturesOf(curS);return ls.length?`<div class="ublock"><h2>授業回ごとに復習<small style="font-weight:500;font-size:13px;color:var(--mute);margin-left:10px">学習ポイント → オリジナル演習 → 過去問</small></h2><div class="uchips">${ls.map(x=>{const a=lecOrig(x).concat(lecPast(curS,x));return `<a class="chip" href="${subjHash(curS,'lec',x.key)}"><b>${esc(x.key)}</b> ${esc(x.title)} <small>${a.filter(mast).length}/${a.length}</small></a>`}).join('')}</div></div>`:''})()}
-  ${us.length>1?`<div class="ublock"><h2>単元を選んで演習</h2><div class="uchips">${us.map(u=>{const uq=d.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-u="${esc(u)}">${esc(u)} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div></div>`:''}`}
+const topicsOf=k=>(QB.top[k]||[]);
+function lastPage(){try{const o=JSON.parse(localStorage.getItem(LS+'.last')||'null');return o&&SN[o.s]&&/^#\//.test(o.h)?o:null}catch(e){return null}}
+function setLast(h,l){try{localStorage.setItem(LS+'.last',JSON.stringify({s:curS,h,l}))}catch(e){}}
+function renderTopPane(){const x=subjStats(curS),ls=lecturesOf(curS),tp=topicsOf(curS);
+  $('#p-top').innerHTML=resumeHTML()+`<section class="sect"><h2>授業回ごとに進める</h2><p class="sub">「読む」で要点をつかんでから、演習と過去問で確かめます。</p>
+    ${ls.length?`<div class="lrows">${ls.map(y=>{const o=lecOrig(y),p=lecPast(curS,y),a=o.concat(p),m=a.filter(mast).length,h=subjHash(curS,'lec',y.key),n=(y.opt.pts||[]).length;
+      return `<article class="lrow"><div><h3><span>${esc(y.key)}</span>${esc(y.title||'')}</h3><div class="lm"><span>習得 ${m}/${a.length}</span><i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></div></div>
+        <div class="go"><a class="btn pri" href="${h}">読む<small>${n}項目</small></a><a class="btn" href="${h}/2">演習<small>${o.length}問</small></a>${p.length?`<a class="btn" href="${h}/3">過去問<small>${p.length}問</small></a>`:''}</div></article>`}).join('')}</div>`:'<p class="sub">授業回はまだ登録されていません。</p>'}</section>
+  ${tp.length?`<section class="sect"><h2>テーマ別まとめ</h2><p class="sub">授業回をまたいで、同じ種類の知識を1ページにまとめています。</p>${topicGrid(tp)}</section>`:''}
+  <section class="sect"><h2>まとめて復習</h2><div class="acts" style="margin-top:10px">${x.due?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="drillrv" data-s="${curS}">復習待ち ${x.due}問を解く</a>`:''}<a class="btn" href="${subjHash(curS,'drill')}" data-act="drillall">全範囲から演習</a><a class="btn" href="${subjHash(curS,'cards')}">暗記カード</a></div></section>`}
+const topicGrid=tp=>`<div class="tgrid">${tp.map(t=>`<a href="${subjHash(curS,'topic',t.key)}"><b>${esc(t.title)}</b><span>${esc(t.lead||'')}</span></a>`).join('')}</div>`;
 
 /* ---------- lectures ---------- */
-const lecNo=i=>'LEC '+String(i+1).padStart(2,'0');
+let hideB=false;
+/* 学習ポイントの表示（授業回とテーマ別まとめで共通） */
+const relN=(u,l)=>u?bank().filter(q=>q.s===curS&&q.u===u&&(!l||lecOf(q)===l)).length:0;
+function ptsHTML(pts,l){const open=window.innerWidth>860;
+  return `<div class="ptbar"><button class="chip rv" data-act="hideb" aria-pressed="${hideB}">暗記シート</button><span class="sub" id="hideMsg">${hideB?'隠れた語をタップすると見えます。':'押すと、色のついた重要語が隠れます。'}</span></div>
+    ${pts.length>3?`<details class="toc"${open?' open':''}><summary>このページの項目（${pts.length}）</summary><ol>${pts.map((p,j)=>`<li><a href="#pt-${j+1}" data-act="jump" data-to="pt-${j+1}">${esc(p.h)}</a></li>`).join('')}</ol></details>`:''}
+    <div class="pts">${pts.map((p,j)=>{const n=relN(p.u,l);return `<article id="pt-${j+1}"><h4><span>${j+1}</span>${esc(p.h)}</h4>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}${n?`<a class="rel" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(p.u)}">関連する演習 ${n}問を解く →</a>`:''}</article>`}).join('')}</div>`}
+/* 問題に対応する学習ポイントを探す：同じ単元の項目にしぼり、正答と解説に出る語の重なりで選ぶ */
+const ptText=p=>[p.h].concat(p.b||[],(p.t||[]).flat(),p.x||'').join(' ').replace(/\*\*/g,'');
+const wordsOf=s=>[...new Set(String(s||'').match(/[ァ-ヴー]{3,}|[A-Za-z][A-Za-z0-9₀-₉⁺⁻'′/+-]+|[一-龠]{2,}|\d+(?:\.\d+)?/g)||[])];
+function pointOf(q){const k=q.s,out=[];
+  const add=(pts,h,l)=>(pts||[]).forEach((p,j)=>out.push({p,h:h+(j+1),l,txt:ptText(p)}));
+  const L=lecturesOf(k),T=topicsOf(k),lk=q.ex?'':lecOf(q);
+  L.forEach(x=>{if(q.ex?(x.opt.pu||[]).includes(q.u):!lk||x.key===lk)add(x.opt.pts,subjHash(k,'lec',x.key)+'/1/',x.key)});
+  if(q.ex||!lk)T.forEach(t=>{if(!q.ex||((t.pu||[]).includes(q.u)&&!['trap','abbr'].includes(t.key)))add(t.pts,subjHash(k,'topic',t.key)+'/',t.title)});
+  const c=out;
+  if(!c.length)return null;
+  const main=wordsOf(isNum(q)?q.q:ansOf(q).map(i=>q.ch[i]).join(' ')),sub=wordsOf(q.q+' '+(q.x||''));
+  const sc=o=>{let s=0;main.forEach(w=>{if(o.txt.includes(w))s+=3/c.filter(y=>y.txt.includes(w)).length});sub.forEach(w=>{if(o.txt.includes(w))s+=1/c.filter(y=>y.txt.includes(w)).length});return o.p.u&&o.p.u===q.u?s*2+.6:s};
+  const b=c.map(o=>[sc(o),o]).sort((a,b)=>b[0]-a[0])[0];return b[0]>0.5?b[1]:null}
+const pointLink=q=>{const o=pointOf(q);return o?`<a class="btn" href="${esc(o.h)}">学習ポイントを見る：${esc(o.p.h)}</a>`:''};
+function renderTopic(){const el=$('#p-topic'),tp=topicsOf(curS);
+  if(!tp.length){el.innerHTML='<div class="empty"><h2>テーマ別まとめはまだありません</h2></div>';return}
+  const t=tp.find(x=>x.key===R.x);
+  if(!t){el.innerHTML=`<section class="sect"><h2>テーマ別まとめ</h2><p class="sub">授業回をまたいで、同じ種類の知識を1ページにまとめています。</p>${topicGrid(tp)}</section>`;return}
+  setLast(subjHash(curS,'topic',t.key),t.title);
+  const us=(t.pu||[]).map(u=>[u,uniqLatest(EXAMS[curS]||[]).filter(q=>q.u===u).length]).filter(x=>x[1]);
+  el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="テーマ">${tp.map(y=>`<a href="${subjHash(curS,'topic',y.key)}"${y===t?' aria-current="page"':''}><span class="lt">${esc(y.title)}</span></a>`).join('')}</nav><div class="lecmain">
+    <header class="lechead"><h2 style="margin:0 0 8px">${esc(t.title)}</h2><p class="sub" style="margin:0">${esc(t.lead||'')}${t.src?`<br>もとにした資料：${esc(t.src)}`:''}</p></header>
+    <section class="lsec${hideB?' hideb':''}">${ptsHTML(t.pts||[],'')}
+    ${us.length?`<div class="lnext">${us.map(([u,n])=>`<button class="btn pri" data-act="start" data-ex="${esc(curS+'~u~'+u)}" data-mode="learn">${esc(u)}の過去問 ${n}問を解く</button>`).join('')}</div>`:''}</section></div></div>`}
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
   if(!ls.length){el.innerHTML=`<div class="empty"><h2>授業回はまだ登録されていません</h2><p class="sub">data/lectures.js に授業回を足すと、ここに学習ポイント・演習問題・過去問が並びます。</p></div>`;return}
   let i=ls.findIndex(x=>x.key===R.x);if(i<0)i=ls.length-1;
   const x=ls[i],o=x.opt,orig=lecOrig(x),past=lecPast(curS,x),pts=o.pts||[];
   const nav=ls.map((y,j)=>{const a=lecOrig(y).concat(lecPast(curS,y)),m=a.filter(mast).length;
-    return `<a href="${subjHash(curS,'lec',y.key)}"${j===i?' aria-current="page"':''}><span class="ln">${lecNo(j)}</span><span class="lt">${esc(y.title||y.key)}</span><span class="lm">${esc(y.key)}${y.opt.date&&y.opt.date!==y.key?'・'+esc(y.opt.date):''}<i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></span></a>`}).join('');
+    return `<a href="${subjHash(curS,'lec',y.key)}"${j===i?' aria-current="page"':''}><span class="lt">${esc(y.key)}　${esc(y.title)}</span><span class="lm">${m}/${a.length}<i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></span></a>`}).join('');
   const om=orig.filter(mast).length,odue=orig.filter(weak).length,ofresh=orig.filter(q=>!st(q)).length,us=unitsOf(orig);
   const pm=past.filter(mast).length,exN=past.filter(q=>q.ex).length,kN=past.length-exN,yrs=[...new Set(past.filter(q=>q.ex).flatMap(q=>q.years||[q.year]))].sort(),hot=past.filter(q=>q.years&&q.years.length>=3).length;
   const lexId=curS+'~l~'+x.key,la=att[lexId]||[],last=la[la.length-1],lw=last?last.wrong.filter(id=>EXQ[id]||past.some(q=>q.id===id)):[];
-  const step=(n,h,id,c)=>`<a href="#${id}" data-act="jump" data-to="${id}"><b>${n}</b><span>${h}</span><small>${c}</small></a>`;
-  el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="授業回"><p class="lbl">LECTURES</p>${nav}</nav><div class="lecmain">
-    <header class="lechead"><span class="lk">${lecNo(i)}<i>${esc(x.key)}${o.date&&o.date!==x.key?'・'+esc(o.date)+' 実施':''}</i></span><h2>${esc(x.title||'（授業名未登録）')}</h2>
-      ${(o.kw||[]).length?`<div class="kw">${o.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}
-      <div class="lsteps">${step('01','学習ポイント','lp1',pts.length?pts.length+'項目':'準備中')}${step('02','オリジナル演習','lp2',orig.length+'問')}${step('03','過去問','lp3',past.length+'問')}</div></header>
-    <section class="lsec" id="lp1"><h3><b>01</b>学習ポイント<small>スライドの要点</small></h3>
-      ${pts.length?`<div class="pts">${pts.map((p,j)=>`<article><h4><span>${String(j+1).padStart(2,'0')}</span>${esc(p.h)}</h4><ul>${(p.b||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul></article>`).join('')}</div>`:'<p class="sub">この回の学習ポイントはまだ書かれていません。</p>'}</section>
-    <section class="lsec" id="lp2"><h3><b>02</b>オリジナル演習問題<small>講義スライドから作った問題</small></h3>
+  const base=subjHash(curS,'lec',x.key),T=R.t||1,step=(n,h,c)=>`<a href="${base}${n>1?'/'+n:''}"${T===n?' aria-current="page"':''}><b>${n}</b><span>${h}</span><small>${c}</small></a>`;
+  setLast(base,x.key+' '+x.title);
+  el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="授業回">${nav}</nav><div class="lecmain">
+    <header class="lechead"><span class="lk" style="font-family:inherit;letter-spacing:.04em">${esc(x.key)}<i>${o.date&&o.date!==x.key?esc(o.date)+' 実施':''}</i></span><h2 style="margin:6px 0 0">${esc(x.title||'（授業名未登録）')}</h2></header>
+    <nav class="lsteps" aria-label="進め方">${step(1,'学習ポイント',pts.length+'項目')}${step(2,'演習問題',orig.length+'問')}${step(3,'過去問',past.length+'問')}</nav>
+    ${T===1?`<section class="lsec${hideB?' hideb':''}" id="lp1">
+      ${pts.length?ptsHTML(pts,x.key):'<p class="sub">この回の学習ポイントはまだ書かれていません。</p>'}
+      <div class="lnext"><a class="btn pri" href="${base}/2">次へ：演習問題を解く</a></div></section>`:''}
+    ${T===2?`<section class="lsec" id="lp2"><h3>オリジナル演習問題<small>講義スライドから作った問題</small></h3>
       ${orig.length?`<div class="lstat"><span><b>${orig.length}</b>問</span><span>習得 <b>${om}</b>/${orig.length}</span><span>正答率 <b>${rate(orig)}</b></span>${ofresh?`<span>未着手 <b>${ofresh}</b>問</span>`:''}</div>
       <div class="pbar"><i style="width:${pctOf(om,orig.length)}%"></i></div>
       ${us.length>1?`<div class="uchips">${us.map(u=>{const uq=orig.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(x.key)}" data-u="${esc(u)}">${esc(unitLabel(u))} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div>`:''}
-      <div class="acts"><a class="btn pri" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-orig="1">この回の演習を始める</a>${odue?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${odue}問</a>`:''}</div>`:'<p class="sub">この回の演習問題はまだありません。</p>'}</section>
-    <section class="lsec" id="lp3"><h3><b>03</b>過去問<small>この回の範囲から出た問題</small></h3>
+      <div class="acts"><a class="btn pri" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-orig="1">この回の演習を始める</a>${odue?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${odue}問</a>`:''}</div>`:'<p class="sub">この回の演習問題はまだありません。</p>'}</section>`:''}
+    ${T===3?`<section class="lsec" id="lp3"><h3>過去問<small>この回の範囲から出た問題</small></h3>
       ${past.length?`<div class="lstat">${exN?`<span>定期試験 <b>${exN}</b>問<em>${yrs.join('・')}年度</em></span>`:''}${kN?`<span>${exN?'その他（国試など）':'過去問・国試'} <b>${kN}</b>問</span>`:''}${hot?`<span class="hot">3年以上出題 <b>${hot}</b>問</span>`:''}<span>習得 <b>${pm}</b>/${past.length}</span></div>
       <div class="pbar"><i style="width:${pctOf(pm,past.length)}%"></i></div>
       <div class="acts"><button class="btn pri" data-act="start" data-ex="${esc(lexId)}" data-mode="learn">一問ずつ解く</button><button class="btn" data-act="start" data-ex="${esc(lexId)}" data-mode="test">本番形式</button>${lw.length?`<button class="btn ng" data-act="start" data-ex="${esc(lexId)}" data-mode="learn" data-ids="last">前回の間違い ${lw.length}問</button>`:''}</div>
       ${last?`<p class="meta" style="margin:10px 0 0">前回 ${last.score}/${last.total}（${fmtD(last.t)}）</p>`:''}
       <ol class="plist">${past.slice().sort((a,b)=>(b.years||[]).length-(a.years||[]).length).slice(0,40).map(q=>{const p=st(q);return `<li class="${p?(p.ok?'ok':'ng'):''}"><button data-act="start" data-ex="${esc(lexId)}" data-mode="learn" data-one="${esc(q.id)}" title="この問題だけ解く"><span class="pt">${esc(q.year?(q.years&&q.years.length>1?q.years.join('・'):q.year)+'年度':q.src||'')}</span><span class="pq">${esc(q.q)}</span>${q.years&&q.years.length>=3?`<span class="freq">${q.years.length}回</span>`:''}</button></li>`}).join('')}</ol>`
-      :`<p class="sub">${(o.pu||[]).length?'対応する過去問はまだありません。':'この回に対応する過去問はまだ登録されていません。過去問のデータを足して、data/lectures.js の pu に単元名を書くとここに並びます。'}</p>`}</section>
+      :`<p class="sub">${(o.pu||[]).length?'対応する過去問はまだありません。':'この回に対応する過去問はまだ登録されていません。過去問のデータを足して、data/lectures.js の pu に単元名を書くとここに並びます。'}</p>`}</section>`:''}
     <div class="lpager">${i>0?`<a class="btn" href="${subjHash(curS,'lec',ls[i-1].key)}">← ${esc(ls[i-1].key)}</a>`:'<span></span>'}${i<ls.length-1?`<a class="btn" href="${subjHash(curS,'lec',ls[i+1].key)}">${esc(ls[i+1].key)} →</a>`:''}</div>
   </div></div>`}
 
@@ -766,7 +901,7 @@ function renderQ(){const el=$('#qcard');
   let foot;
   if(done){foot=`<div class="result ${lastOk?'ok':'ng'}"><strong>${lastOk?'正解':'不正解'}</strong>${isNum(cur)?`正答は ${esc(ansText(cur))}`:ans.length>1?'正答は青で示した'+ans.length+'つ':'正答は「'+esc(cur.ch[ans[0]])+'」'}</div>
     <div class="exp"><h3>解説</h3><p>${esc(cur.x||'解説は登録されていません。')}</p><div class="ai" hidden></div></div>
-    <div class="acts"><button class="btn pri" data-act="next" id="next">次の問題<kbd>Enter</kbd></button>${sampleFn?'<button class="btn" data-act="ask">AIにくわしく聞く</button>':''}</div>`}
+    <div class="acts"><button class="btn pri" data-act="next" id="next">次の問題<kbd>Enter</kbd></button>${pointLink(cur)}${sampleFn?'<button class="btn" data-act="ask">AIにくわしく聞く</button>':''}</div>`}
   else{const need=isNum(cur)||multi;foot=`<div class="acts">${need?`<button class="btn pri" data-act="submit" id="submit" ${multi&&sel.size!==ans.length?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="next">スキップ</button></div>`}
   el.innerHTML=head+body+foot}
 function submit(){if(!cur||done)return;let ok;
@@ -826,7 +961,7 @@ function renderExam(){const el=$('#p-exam'),e=exById(R.x);
   let foot;
   if(learn&&checked){const ok=run.chk[q.id];foot=`<div class="result ${ok?'ok':'ng'}"><strong>${ok?'正解':'不正解'}</strong>正答は ${ans.map(i=>i+1).join('・')}</div>
     <div class="exp"><h3>解説</h3><p>${esc(q.x||'解説は登録されていません。')}</p>${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}<div class="ai" hidden></div></div>
-    <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${sampleFn?'<button class="btn" data-act="xask">AIにくわしく聞く</button>':''}</div>`}
+    <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${pointLink(q)}${sampleFn?'<button class="btn" data-act="xask">AIにくわしく聞く</button>':''}</div>`}
   else if(learn){foot=`<div class="acts">${need>1?`<button class="btn pri" data-act="xcheck" ${mine.length!==need?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="xnext">${last?'結果を見る':'あとで解く'}</button></div>`}
   else{foot=`<div class="acts"><button class="btn" data-act="xprev" ${run.i===0?'disabled':''}>← 前へ</button>${last?`<button class="btn pri" data-act="xfin">${xConfirm&&un?`未回答が${un}問あります。採点する`:'採点する'}</button>`:`<button class="btn pri" data-act="xnext">次へ →<kbd>Enter</kbd></button>`}</div>`}
   el.innerHTML=`<div class="xbar"><a class="btn sm" href="${e.back||subjHash(curS,'past')}">← ${e.back?'授業回へ':'一覧'}</a><div class="xt"><b>${esc(e.title)}</b><span>${learn?'一問ずつ答え合わせ':'本番形式（最後にまとめて採点）'}${run.sub?'・選んだ問題だけ':''}</span></div>
@@ -920,6 +1055,8 @@ const ACT={
   pk:b=>{const q=bank().find(x=>x.id===b.dataset.id)||EXQ[b.dataset.id];if(!q)return;if(q.ex){startRun(q.ex,'learn',[q.id]);return}popId=null;if(R.m!=='drill'){cur=q;location.hash=subjHash(curS,'drill');return}showQ(q);$('#qcard').scrollIntoView({block:'nearest',behavior:'smooth'})},
   go:b=>ACT.pk(b),
   drillrv:(b,e)=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr={lec:'',unit:'',past:false,review:true};cur=null},
+  hideb:b=>{hideB=!hideB;b.setAttribute('aria-pressed',hideB);const s=b.closest('.lsec');s.classList.toggle('hideb',hideB);s.querySelectorAll('b.show').forEach(x=>x.classList.remove('show'));$$('.pane:not([hidden]) #hideMsg').forEach(m=>{m.textContent=hideB?'隠れた語をタップすると見えます。':'押すと、色のついた重要語が隠れます。'})},
+  drillall:()=>{dr={lec:'',unit:'',past:false,review:false};cur=null},
   drillpast:()=>{dr={lec:'',unit:'',past:true,review:false};cur=null},
   dunit:b=>{dr={lec:b.dataset.l||'',unit:b.dataset.u||'',past:false,review:false};cur=null},
   dlec:b=>{dr={lec:b.dataset.l,unit:'',past:false,review:b.dataset.rv==='1',orig:b.dataset.orig==='1'};cur=null},
@@ -935,7 +1072,7 @@ const ACT={
   del:b=>delCustom(b.dataset.id),
   gadd:b=>{const q=gen[+b.dataset.i];if(q){gen=gen.filter(x=>x!==q);addCustom(q);renderGen();$('#gMsg').textContent='追加しました。'}},
   gall:()=>{const k=gen.length;gen.forEach(q=>{custom.push(q);remote('custom',q.id,q)});gen=[];saveLocal();renderCustom();renderGen();$('#gMsg').textContent=k+'問を追加しました。'}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
+document.addEventListener('click',e=>{const w=hideB&&e.target.closest('.hideb .pts b');if(w){w.classList.toggle('show');return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
 $('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dUnit').addEventListener('change',e=>{dr.unit=e.target.value;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dPast').onclick=()=>{dr.past=!dr.past;dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())};
