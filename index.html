@@ -2,16 +2,17 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pharm for test 2-4</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-45 16 16)'%3E%3Crect x='2' y='9.5' width='28' height='13' rx='6.5' fill='%2367e8f9'/%3E%3Cpath d='M8.5 9.5H16v13H8.5a6.5 6.5 0 0 1 0-13z' fill='%23ff5c7a'/%3E%3Crect x='5' y='12' width='8' height='2.4' rx='1.2' fill='%23ffffff' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Pharm for test 2-4。薬学部2年4学期の定期試験対策サイト。薬理学2・生物有機化学2・分析物理化学5・薬物動態学1の4科目を、授業回ごとに「学習ポイントを読む → 演習問題を解く → 過去問を解く」の順で進める。ステム（薬の名前の語尾）・pKa・計算式・相互作用・トランスポーターなどは「テーマ別まとめ」で回をまたいで整理している。薬理学2は2021〜2025年度の過去問5年分を収録。暗記シートで重要語を隠せる。間違えた問題は間隔をあけて出し直す。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE a sharp, focused study tool for one term's exams: confident, calm, a little playful
    IDEA a night-blue lab: the home is a dark board of four glowing subject cards; each subject opens into two separate modes
-   PICTURE home = four big subject tiles with a mastery ring; inside a subject, the question card drawn large beside a PTP blister sheet of progress
-   COLOUR night navy #0a1030 hero, each subject owns a colour (cobalt, teal, amber, violet), capsule red for mistakes, foil silver sheet
+   PICTURE home = four big subject tiles with a mastery ring; inside a subject, the question card drawn large beside a progress bar and a list of the questions
+   COLOUR night navy #0a1030 hero, each subject owns a colour (cobalt, teal, amber, violet), capsule red for mistakes
    TYPE Zen Kaku Gothic New 900/700 for Japanese heads, Space Grotesk for latin labels and big numbers
-   LAYOUT laptop: 2x2 subject grid, card 1.55fr + sheet; phone: one column, sticky top bar */
+   LAYOUT laptop: 2x2 subject grid, card 1.55fr + progress list; phone: one column, sticky top bar */
 :root{color-scheme:light dark;--bg:light-dark(#f5f7fc,#090e24);--card:light-dark(#ffffff,#111938);--panel:light-dark(#eef2fb,#172048);--ink:light-dark(#0e1431,#eef1ff);--mute:light-dark(#566080,#a3add3);--line:light-dark(#dce2f0,#273263);--blue:light-dark(#1f4fd8,#7ea2ff);--red:light-dark(#e2412a,#ff7a63);--okc:light-dark(#1f4fd8,#8fb0ff);--night:#0a1030;--foil1:light-dark(#eef1f6,#2b3563);--foil2:light-dark(#c4ccd9,#1a2350);--c:#1f4fd8;--c2:#7ea2ff;--cx:light-dark(var(--c),var(--c2))}
 *{box-sizing:border-box;min-width:0;--cx:light-dark(var(--c),var(--c2))}
 html,body{margin:0}
@@ -39,7 +40,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .bar .lnk:hover{background:rgba(255,255,255,.1)}
 
 /* home */
-.hero{background:radial-gradient(900px 480px at 88% -8%,rgba(126,162,255,.30),transparent 62%),radial-gradient(700px 420px at -5% 105%,rgba(226,65,42,.18),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 0l30 17.3v34.7L30 69.3 0 52V17.3zM30 69.3V104' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E"),var(--night);color:#fff;padding-top:clamp(34px,6vw,70px);padding-bottom:clamp(36px,5vw,64px)}
+.hero{background:radial-gradient(900px 480px at 88% -8%,rgba(126,162,255,.30),transparent 62%),radial-gradient(700px 420px at -5% 105%,rgba(226,65,42,.18),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M28 22h4v6h6v4h-6v6h-4v-6h-6v-4h6z' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E"),var(--night);color:#fff;padding-top:clamp(34px,6vw,70px);padding-bottom:clamp(36px,5vw,64px)}
 .kick{font-family:"Orbitron",sans-serif;letter-spacing:.22em;font-size:13px;font-weight:700;color:#9fb6ff;margin:0 0 10px}
 .hero h1{font-size:clamp(40px,7vw,84px);line-height:1;font-weight:900;letter-spacing:-.02em;margin:0}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#7ea2ff,#4fd6c9 40%,#ffc24d 70%,#ff7a63);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -162,18 +163,62 @@ kbd{font:inherit;font-size:12px;opacity:.7;border:1px solid currentColor;border-
 .ai{margin-top:12px;background:var(--bg);border-radius:12px;padding:14px 16px;white-space:pre-wrap;border:1px dashed var(--line)}
 .side h2{display:flex;justify-content:space-between;gap:8px;font-size:17px;margin:0 0 8px}
 .side h2 span{font-weight:400;color:var(--mute);font-size:14px}
-.sheet{background:linear-gradient(140deg,var(--foil1),var(--foil2));border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:12px 10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.sheet.dense{grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:8px 6px;padding:12px}
-.sheet.mini{grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:6px;padding:12px}
-.pk{aspect-ratio:1/1.55;border-radius:999px;border:0;padding:0;cursor:pointer;position:relative;background:radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(120,135,165,.35));box-shadow:inset 0 -3px 5px rgba(40,50,80,.25),0 2px 0 rgba(255,255,255,.6)}
-.pk i{position:absolute;inset:14% 20%;border-radius:999px;display:none}
-.pk.ok i,.pk.learn i{display:block;background:linear-gradient(180deg,var(--c) 50%,#f7f8fb 50%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),inset 2px 2px 2px rgba(255,255,255,.5)}
-.pk.learn i{opacity:.45}
-.pk.weak i{display:block;background:transparent;border:2.5px solid var(--red)}
-.pk.cur{outline:3px solid var(--ink);outline-offset:2px}
+.mix{margin:2px 0 12px}
+.mbar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--mute) 22%,transparent)}
+.mbar i{display:block;height:100%}
+.mbar .ok,.dot.ok{background:var(--c2,var(--c))}
+.mbar .learn,.dot.learn{background:color-mix(in srgb,var(--c2,var(--c)) 42%,transparent)}
+.mbar .weak,.dot.weak{background:var(--red)}
+.mbar .new{background:transparent}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.dot.new{box-shadow:inset 0 0 0 1.5px var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0;padding:0;list-style:none}
 .legend li{display:flex;align-items:center;gap:6px}
-.legend .pk{width:14px;cursor:default;pointer-events:none}
+.legend b{color:var(--ink);font-weight:700;margin-left:2px}
+.qlist{list-style:none;margin:0;padding:0;max-height:440px;overflow:auto;position:relative;border-top:1px solid var(--line);scrollbar-width:thin}
+.qi{display:grid;grid-template-columns:2.2em 10px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 6px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;min-height:40px}
+.qi:hover{background:color-mix(in srgb,var(--c2,var(--c)) 9%,transparent)}
+.qi.cur{background:color-mix(in srgb,var(--c2,var(--c)) 18%,transparent);box-shadow:inset 3px 0 0 var(--c2,var(--c))}
+.qn{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+.qt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 記述式 */
+.wlab{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-weight:700;font-size:14px;margin:4px 0 6px}
+.wlab small{font-weight:400;color:var(--mute);font-size:13px}
+#wIn{min-height:130px;resize:vertical;line-height:1.7}
+.wans{margin-top:16px;border-left:4px solid var(--c2,var(--c));background:color-mix(in srgb,var(--c2,var(--c)) 9%,transparent);padding:12px 16px}
+.wans h3,.wmine h3{margin:0 0 6px;font-size:15px}.wans h4{margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.wans p,.wmine p{margin:0;white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
+.wans ul{margin:0;padding-left:1.2em;line-height:1.7}
+.wmine{margin-top:4px}
+details.rv.pend .mk{color:#ffb020}
+.fcard .ans{white-space:pre-wrap;font-size:16px;line-height:1.8;font-weight:500}
+/* グラフで見る */
+.gw{margin-top:14px;border:1px solid var(--line);padding:14px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.gh{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.gseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gseg .chip,.gbtns .chip{min-height:38px;font-size:14px;padding:6px 12px}
+.gctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 20px;align-items:center}
+.gctl label{display:grid;grid-template-columns:4.6em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:13px;font-weight:700;margin:0}
+.gctl label.off{opacity:.4}
+.gctl label.gchk{display:flex;gap:8px;font-weight:500}
+.gctl input[type=range]{width:100%;accent-color:var(--c2,var(--c));min-height:30px}
+.gctl output{font-variant-numeric:tabular-nums;text-align:right;color:var(--mute);font-weight:500;font-size:12px}
+.gbtns{display:flex;gap:6px;flex-wrap:wrap}
+.gplots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:12px}
+.gplots.one{grid-template-columns:minmax(0,480px)}
+.gplots figure{margin:0}.gplots figcaption{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.gsvg{width:100%;height:auto;display:block;overflow:visible}
+.gax{stroke:var(--mute);stroke-width:1}
+.gl{fill:none;stroke:var(--c2,var(--c));stroke-width:2.6;stroke-linejoin:round}
+.gl.ref{stroke:var(--mute);stroke-dasharray:5 4;stroke-width:1.6}
+.gl.rep{stroke:#ff7a8a;stroke-dasharray:4 3;stroke-width:1.6}
+.gl.att{stroke:#67b7ff;stroke-dasharray:4 3;stroke-width:1.6}
+.gl.guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:2 3;opacity:.8}
+.gd{fill:var(--c2,var(--c));stroke:var(--bg);stroke-width:1.5}.gd.ref{fill:var(--mute)}
+.gt{font-size:12.5px;fill:var(--mute);font-family:inherit}.gt.hl{fill:var(--ink);font-weight:700}.gt.rep{fill:#ff7a8a}.gt.att{fill:#67b7ff}.gt.gl2{font-weight:700}
+.gread{margin-top:10px;font-size:14px;line-height:1.75}.gread p{margin:0 0 6px}
+.gread .tw{overflow-x:auto}
 
 /* past list */
 .ycards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
@@ -287,7 +332,7 @@ select{min-height:44px}
 .boot{padding:80px 20px;text-align:center;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;z-index:9}
 .toast button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){.pk.pop i{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}}
+
 @media (prefers-reduced-motion:reduce){.sc,.mode{transition:none}.sc:hover,.mode:hover{transform:none}}
 @media(max-width:860px){.grid,.two,.home2,.modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.subjects{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.ubars li{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}details.rv summary{grid-template-columns:24px auto minmax(0,1fr) auto}details.rv .u{display:none}.rvb{padding-left:4px}.xprog div{width:70px}.xbar .xt{flex-basis:100%;order:-1}.nb{width:34px;height:34px}}
@@ -394,9 +439,9 @@ select:hover,input[type=text]:hover,textarea:hover{border-color:rgba(103,232,249
 .nb.cur{outline:2px solid #fff;outline-offset:1px}
 .pbar,.xprog div{border-radius:0;background:#111827}
 .pbar i,.xprog i{background:linear-gradient(90deg,var(--c),var(--c2));box-shadow:0 0 10px color-mix(in srgb,var(--c2) 45%,transparent)}
-.sheet{border-radius:2px;clip-path:var(--cut);box-shadow:inset 0 0 0 1px rgba(103,232,249,.12)}
-.pk{background:radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.35),rgba(255,255,255,.06) 45%,rgba(0,0,0,.25));box-shadow:inset 0 -3px 5px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.12)}
-.pk.ok i{box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent),inset 0 -2px 3px rgba(0,0,0,.25)}
+
+
+
 .fcard.back{border-color:var(--c2);box-shadow:0 0 24px color-mix(in srgb,var(--c2) 15%,transparent)}
 details.rv{border-top-color:#1e293b}
 details.rv.ok .mk{color:var(--cyan)}
@@ -564,7 +609,7 @@ window.QB={sets:{},exams:{},lec:{},files:[],
 <script src="data/manifest.js"></script>
 </head><body>
 <header class="bar band"><div class="wrap">
-  <a class="brand" href="#/" aria-label="ホームへ"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11.3 6.5v13L15 28 3.7 21.5v-13z" fill="none" stroke="#7ea2ff" stroke-width="2.2"/><circle cx="15" cy="15" r="5" fill="none" stroke="#ff7a63" stroke-width="2.2"/></svg><span>Pharm for test 2-4</span></a>
+  <a class="brand" href="#/" aria-label="ホームへ"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-45 16 16)"><rect x="2" y="9.5" width="28" height="13" rx="6.5" fill="#67e8f9"/><path d="M8.5 9.5H16v13H8.5a6.5 6.5 0 0 1 0-13z" fill="#ff5c7a"/><rect x="5" y="12" width="8" height="2.4" rx="1.2" fill="#fff" fill-opacity=".6"/></g></svg><span>Pharm for test 2-4</span></a>
   <nav class="crumb" id="crumb" aria-label="現在地"></nav>
   <span class="sp"></span>
   <a class="lnk" href="#/make">問題を足す</a>
@@ -605,9 +650,9 @@ window.QB={sets:{},exams:{},lec:{},files:[],
         <article class="card" id="qcard" aria-live="polite"></article>
         <aside class="side">
           <h2><b id="sheetTitle"></b><span id="sheetCount"></span></h2>
-          <div class="sheet" id="sheet"></div>
-          <ul class="legend"><li><span class="pk ok"><i></i></span>習得</li><li><span class="pk learn"><i></i></span>覚えかけ</li><li><span class="pk weak"><i></i></span>要復習</li><li><span class="pk new"></span>未着手</li></ul>
-          <p class="sub" style="margin-top:12px">ポケットを押すとその問題に飛べます。正解を続けると間隔をあけて（1・3・7・14・30日後）出し直します。</p>
+          <div class="mix" id="mix"></div>
+          <ol class="qlist" id="sheet" aria-label="問題の一覧"></ol>
+          <p class="sub" style="margin-top:12px">一覧の問題を押すと、その問題に飛べます。「習得」は2回以上続けて正解した問題。正解を続けると間隔をあけて（1・3・7・14・30日後）出し直します。</p>
         </aside>
       </div>
     </div>
@@ -669,6 +714,7 @@ const QB=window.QB;
 const DAY=864e5,IV=[0,1,3,7,14,30],LS='yakugaku4.v1';
 const ansOf=q=>Array.isArray(q.a)?q.a:[q.a];
 const isNum=q=>q.t==='num';
+const isW=q=>q.t==='w';
 const isPast=q=>/過去問|国試/.test(q.src||'');
 const same=(a,b)=>a.length===b.length&&a.every(i=>b.includes(i));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -688,17 +734,17 @@ function remote(col,id,val){if(!db||!uid)return;const ref=db.collection('data/us
 
 /* ---------- question bank ---------- */
 let BUILT=[],EXAMS={},EXQ={};
-const qkey=q=>q.ch.map(norm).sort().join('|')+'#'+ansOf(q).map(i=>norm(q.ch[i])).sort().join('|');
+const qkey=q=>isW(q)?'w#'+norm(q.q):q.ch.map(norm).sort().join('|')+'#'+ansOf(q).map(i=>norm(q.ch[i])).sort().join('|');
 function build(){
   BUILT=[];SUBJ.forEach(s=>(QB.sets[s.k]||[]).forEach(o=>{if(o&&o.id&&o.q)BUILT.push(Object.assign({},o,{s:s.k}))}));
   EXAMS={};EXQ={};
   SUBJ.forEach(s=>{
     const list=(QB.exams[s.k]||[]).filter(e=>e&&e.id&&Array.isArray(e.qs)).map(e=>{
       const ex=Object.assign({},e,{s:s.k});
-      ex.qs=e.qs.filter(q=>q&&q.q&&Array.isArray(q.ch)&&validC(Object.assign({id:'x'},q))).map(q=>{const o=Object.assign({},q,{id:e.id+'-q'+q.n,s:s.k,ex:e.id,year:e.year,src:e.title||(e.year+'年度')});o.key=qkey(o);EXQ[o.id]=o;return o});
+      ex.qs=e.qs.filter(q=>q&&q.q&&(isW(q)?typeof q.ans==='string':Array.isArray(q.ch)&&validC(Object.assign({id:'x'},q)))).map(q=>{const o=Object.assign({},q,{id:e.id+'-q'+q.n,s:s.k,ex:e.id,year:e.year,src:e.title||(e.year+'年度')});o.key=qkey(o);EXQ[o.id]=o;return o});
       return ex}).sort((a,b)=>(b.year||0)-(a.year||0));
     // 同じ問題を年度をまたいでまとめる：選択肢と正答が同じもの、または選択肢4つ以上が同じで正答も同じもの（誤植の差を吸収）
-    const qs=[];list.forEach(e=>e.qs.forEach(q=>{q.nch=q.ch.map(norm);q.nan=ansOf(q).map(i=>q.nch[i]).sort().join('|');qs.push(q)}));
+    const qs=[];list.forEach(e=>e.qs.forEach(q=>{q.nch=isW(q)?[]:q.ch.map(norm);q.nan=isW(q)?q.key:ansOf(q).map(i=>q.nch[i]).sort().join('|');qs.push(q)}));
     const par=qs.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i]));
     for(let i=0;i<qs.length;i++)for(let j=i+1;j<qs.length;j++){const A=qs[i],B=qs[j];if(A.key===B.key||(A.nan===B.nan&&A.nch.filter(c=>B.nch.includes(c)).length>=4))par[find(i)]=find(j)}
     const groups={};qs.forEach((q,i)=>(groups[find(i)]=groups[find(i)]||[]).push(q));
@@ -733,7 +779,7 @@ function pickFrom(list,excl){if(!list.length)return null;const now=Date.now();
 const unitsOf=list=>{const seen=[];list.forEach(q=>{if(q.u&&!seen.includes(q.u))seen.push(q.u)});return seen};
 const toNum=s=>{s=String(s??'').trim().replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/,/g,'').replace(/[%％]$/,'');return s===''?NaN:Number(s)};
 const numOk=(q,v)=>{const a=toNum(q.ans),x=toNum(v);if(!isFinite(a)||!isFinite(x))return false;return Math.abs(x-a)<=Math.max(Math.abs(a)*0.02,1e-9)};
-const ansText=q=>isNum(q)?q.ans+(q.unit?' '+q.unit:''):ansOf(q).map(i=>q.ch[i]).join('／');
+const ansText=q=>isW(q)?q.ans:isNum(q)?q.ans+(q.unit?' '+q.unit:''):ansOf(q).map(i=>q.ch[i]).join('／');
 function subjStats(k){const d=bank().filter(q=>q.s===k),ex=EXAMS[k]||[],eq=uniqLatest(ex),all=d.concat(eq);
   return{d:d.length,y:ex.length,eq:eq.length,tot:all.length,m:all.filter(mast).length,due:all.filter(weak).length,all}}
 function rate(qs){let c=0,w=0;qs.forEach(q=>{const p=st(q);if(p){c+=p.c||0;w+=p.w||0}});return c+w?Math.round(c/(c+w)*100)+'%':'—'}
@@ -820,7 +866,7 @@ const relN=(u,l)=>u?bank().filter(q=>q.s===curS&&q.u===u&&(!l||lecOf(q)===l)).le
 function ptsHTML(pts,l){const open=window.innerWidth>860;
   return `<div class="ptbar"><button class="chip rv" data-act="hideb" aria-pressed="${hideB}">暗記シート</button><span class="sub" id="hideMsg">${hideB?'隠れた語をタップすると見えます。':'押すと、色のついた重要語が隠れます。'}</span></div>
     ${pts.length>3?`<details class="toc"${open?' open':''}><summary>このページの項目（${pts.length}）</summary><ol>${pts.map((p,j)=>`<li><a href="#pt-${j+1}" data-act="jump" data-to="pt-${j+1}">${esc(p.h)}</a></li>`).join('')}</ol></details>`:''}
-    <div class="pts">${pts.map((p,j)=>{const n=relN(p.u,l);return `<article id="pt-${j+1}"><h4><span>${j+1}</span>${esc(p.h)}</h4>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}${n?`<a class="rel" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(p.u)}">関連する演習 ${n}問を解く →</a>`:''}</article>`}).join('')}</div>`}
+    <div class="pts">${pts.map((p,j)=>{const n=relN(p.u,l);return `<article id="pt-${j+1}"><h4><span>${j+1}</span>${esc(p.h)}</h4>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.g?`<div class="gw" data-g="${esc(p.g)}"></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}${n?`<a class="rel" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(p.u)}">関連する演習 ${n}問を解く →</a>`:''}</article>`}).join('')}</div>`}
 /* 問題に対応する学習ポイントを探す：同じ単元の項目にしぼり、正答と解説に出る語の重なりで選ぶ */
 const ptText=p=>[p.h].concat(p.b||[],(p.t||[]).flat(),p.x||'').join(' ').replace(/\*\*/g,'');
 const wordsOf=s=>[...new Set(String(s||'').match(/[ァ-ヴー]{3,}|[A-Za-z][A-Za-z0-9₀-₉⁺⁻'′/+-]+|[一-龠]{2,}|\d+(?:\.\d+)?/g)||[])];
@@ -831,7 +877,7 @@ function pointOf(q){const k=q.s,out=[];
   if(q.ex||!lk)T.forEach(t=>{if(!q.ex||((t.pu||[]).includes(q.u)&&!['trap','abbr'].includes(t.key)))add(t.pts,subjHash(k,'topic',t.key)+'/',t.title)});
   const c=out;
   if(!c.length)return null;
-  const main=wordsOf(isNum(q)?q.q:ansOf(q).map(i=>q.ch[i]).join(' ')),sub=wordsOf(q.q+' '+(q.x||''));
+  const main=wordsOf(isNum(q)?q.q:isW(q)?q.ans+' '+(q.kp||[]).join(' '):ansOf(q).map(i=>q.ch[i]).join(' ')),sub=wordsOf(q.q+' '+(q.x||''));
   const sc=o=>{let s=0;main.forEach(w=>{if(o.txt.includes(w))s+=3/c.filter(y=>y.txt.includes(w)).length});sub.forEach(w=>{if(o.txt.includes(w))s+=1/c.filter(y=>y.txt.includes(w)).length});return o.p.u&&o.p.u===q.u?s*2+.6:s};
   const b=c.map(o=>[sc(o),o]).sort((a,b)=>b[0]-a[0])[0];return b[0]>0.5?b[1]:null}
 const pointLink=q=>{const o=pointOf(q);return o?`<a class="btn" href="${esc(o.h)}">学習ポイントを見る：${esc(o.p.h)}</a>`:''};
@@ -844,7 +890,7 @@ function renderTopic(){const el=$('#p-topic'),tp=topicsOf(curS);
   el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="テーマ">${tp.map(y=>`<a href="${subjHash(curS,'topic',y.key)}"${y===t?' aria-current="page"':''}><span class="lt">${esc(y.title)}</span></a>`).join('')}</nav><div class="lecmain">
     <header class="lechead"><h2 style="margin:0 0 8px">${esc(t.title)}</h2><p class="sub" style="margin:0">${esc(t.lead||'')}${t.src?`<br>もとにした資料：${esc(t.src)}`:''}</p></header>
     <section class="lsec${hideB?' hideb':''}">${ptsHTML(t.pts||[],'')}
-    ${us.length?`<div class="lnext">${us.map(([u,n])=>`<button class="btn pri" data-act="start" data-ex="${esc(curS+'~u~'+u)}" data-mode="learn">${esc(u)}の過去問 ${n}問を解く</button>`).join('')}</div>`:''}</section></div></div>`}
+    ${us.length?`<div class="lnext">${us.map(([u,n])=>`<button class="btn pri" data-act="start" data-ex="${esc(curS+'~u~'+u)}" data-mode="learn">${esc(u)}の過去問 ${n}問を解く</button>`).join('')}</div>`:''}</section></div></div>`;mountGraphs(el)}
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
   if(!ls.length){el.innerHTML=`<div class="empty"><h2>授業回はまだ登録されていません</h2><p class="sub">data/lectures.js に授業回を足すと、ここに学習ポイント・演習問題・過去問が並びます。</p></div>`;return}
@@ -876,7 +922,88 @@ function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
       <ol class="plist">${past.slice().sort((a,b)=>(b.years||[]).length-(a.years||[]).length).slice(0,40).map(q=>{const p=st(q);return `<li class="${p?(p.ok?'ok':'ng'):''}"><button data-act="start" data-ex="${esc(lexId)}" data-mode="learn" data-one="${esc(q.id)}" title="この問題だけ解く"><span class="pt">${esc(q.year?(q.years&&q.years.length>1?q.years.join('・'):q.year)+'年度':q.src||'')}</span><span class="pq">${esc(q.q)}</span>${q.years&&q.years.length>=3?`<span class="freq">${q.years.length}回</span>`:''}</button></li>`}).join('')}</ol>`
       :`<p class="sub">${(o.pu||[]).length?'対応する過去問はまだありません。':'この回に対応する過去問はまだ登録されていません。過去問のデータを足して、data/lectures.js の pu に単元名を書くとここに並びます。'}</p>`}</section>`:''}
     <div class="lpager">${i>0?`<a class="btn" href="${subjHash(curS,'lec',ls[i-1].key)}">← ${esc(ls[i-1].key)}</a>`:'<span></span>'}${i<ls.length-1?`<a class="btn" href="${subjHash(curS,'lec',ls[i+1].key)}">${esc(ls[i+1].key)} →</a>`:''}</div>
-  </div></div>`}
+  </div></div>`;mountGraphs(el)}
+
+/* ---------- graphs：学習ポイントの g:'mm'|'lj'|'kd' を、動かせるグラフにする ---------- */
+function svgPlot(o){const W=300,H=228,L=42,Rm=10,T=14,B=32,pw=W-L-Rm,ph=H-T-B,yr=o.y1-o.y0;
+  const X=x=>L+(x-o.x0)/(o.x1-o.x0)*pw,Y=y=>T+(o.y1-Math.max(o.y0-yr*4,Math.min(o.y1+yr*4,y)))/yr*ph,f=v=>v.toFixed(1);
+  const id='gc'+Math.random().toString(36).slice(2,8),ax=o.y0<=0&&o.y1>=0?Y(0):T+ph,ay=o.x0<=0&&o.x1>=0?X(0):L;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="gsvg" role="img" aria-label="${esc(o.label)}"><defs><clipPath id="${id}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  s+=`<line x1="${L}" y1="${f(ax)}" x2="${L+pw}" y2="${f(ax)}" class="gax"/><line x1="${f(ay)}" y1="${T}" x2="${f(ay)}" y2="${T+ph}" class="gax"/>`;
+  s+=(o.xt||[]).map(v=>`<text x="${f(X(v[0]))}" y="${f(Math.min(T+ph,ax)+14)}" class="gt" text-anchor="middle">${esc(v[1])}</text>`).join('');
+  s+=(o.yt||[]).map(v=>`<text x="${f(ay-5)}" y="${f(Y(v[0])+4)}" class="gt" text-anchor="end">${esc(v[1])}</text>`).join('');
+  s+=`<g clip-path="url(#${id})">`+(o.lines||[]).map(l=>`<polyline points="${l.p.map(([x,y])=>f(X(x))+','+f(Y(y))).join(' ')}" class="gl ${l.c||''}"/>`).join('')+
+    (o.dots||[]).map(d=>`<circle cx="${f(X(d[0]))}" cy="${f(Y(d[1]))}" r="4.5" class="gd ${d[2]||''}"/>`).join('')+'</g>';
+  s+=(o.texts||[]).map(t=>`<text x="${f(X(t[0])+(t[3]||0))}" y="${f(Y(t[1])+(t[4]||0))}" class="gt ${t[5]||''}" text-anchor="${t[6]||'start'}">${esc(t[2])}</text>`).join('');
+  s+=`<text x="${L+pw}" y="${H-6}" class="gt gl2" text-anchor="end">${esc(o.xl)}</text><text x="${f(ay+6)}" y="${T+11}" class="gt gl2">${esc(o.yl)}</text></svg>`;
+  return s}
+const rng=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const fx=(v,d=2)=>{const a=Math.abs(v);return a>=100?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(d)};
+const slider=(k,lab,min,max,step,val)=>`<label>${lab}<input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-k="${k}"><output></output></label>`;
+function gVals(el){const o={};el.querySelectorAll('input[type=range]').forEach(i=>{o[i.dataset.k]=+i.value});return o}
+const GRAPH={
+  mm(el){let inh='none';
+    const INH=[['none','阻害なし'],['comp','競合'],['nonc','非競合'],['unc','不競合']];
+    el.innerHTML=`<p class="gh">スライダーと阻害の種類を変えると、2つのグラフが同時に動きます。灰色の点線は「阻害なし」です。</p>
+      <div class="gseg" role="group" aria-label="阻害の種類">${INH.map(([k,l])=>`<button type="button" class="chip" data-inh="${k}" aria-pressed="${k===inh}">${l}</button>`).join('')}</div>
+      <div class="gctl">${slider('V','Vmax',40,120,5,100)}${slider('K','Km',1,10,0.5,4)}${slider('i','[I]/Ki',0,4,0.5,1)}</div>
+      <div class="gplots"><figure><figcaption>MM：v 対 [S]</figcaption><div class="g1"></div></figure><figure><figcaption>LB：1/v 対 1/[S]</figcaption><div class="g2"></div></figure></div><div class="gread" aria-live="polite"></div>`;
+    const draw=()=>{const v=gVals(el),a=inh==='none'?1:1+v.i,V=v.V,K=v.K;
+      el.querySelectorAll('output').forEach(o=>{const k=o.previousElementSibling.dataset.k;o.textContent=k==='i'?v.i:fx(v[k],1)});
+      el.querySelector('[data-k=i]').closest('label').classList.toggle('off',inh==='none');
+      const Va=inh==='nonc'||inh==='unc'?V/a:V,Ka=inh==='comp'?K*a:inh==='unc'?K/a:K;
+      const S=rng(0,50,120),mmL=(Vm,Km)=>S.map(s=>[s,Vm*s/(Km+s)]);
+      el.querySelector('.g1').innerHTML=svgPlot({label:'v 対 [S] のグラフ',x0:0,x1:50,y0:0,y1:130,xl:'[S]',yl:'v',
+        xt:[[10,'10'],[20,'20'],[30,'30'],[40,'40'],[50,'50']],yt:[[50,'50'],[100,'100']],
+        lines:[{p:mmL(V,K),c:'ref'},{p:[[0,Va],[50,Va]],c:'guide'},{p:[[0,Va/2],[Ka,Va/2],[Ka,0]],c:'guide'},{p:mmL(Va,Ka)}],
+        dots:[[Ka,Va/2]],texts:[[50,Va,'Vmax '+fx(Va,1),-2,-6,'hl','end'],[Ka,0,'Km '+fx(Ka,1),4,-6,'hl']]});
+      const x0=-1.25*Math.max(1/K,1/Ka),x1=-x0*2,yAt=(Vm,Km,x)=>Km/Vm*x+1/Vm,y1=1.15*Math.max(yAt(V,K,x1),yAt(Va,Ka,x1));
+      el.querySelector('.g2').innerHTML=svgPlot({label:'1/v 対 1/[S] のグラフ',x0,x1,y0:-0.22*y1,y1,xl:'1/[S]',yl:'1/v',
+        lines:[{p:[[x0,yAt(V,K,x0)],[x1,yAt(V,K,x1)]],c:'ref'},{p:[[x0,yAt(Va,Ka,x0)],[x1,yAt(Va,Ka,x1)]]}],
+        dots:[[0,1/Va],[-1/Ka,0]],texts:[[0,1/Va,'1/Vmax',6,-6,'hl'],[-1/Ka,0,'−1/Km',0,16,'hl','middle']]});
+      const note={none:'阻害なし。[S] ＝ Km のとき v ＝ Vmax/2。Km が小さいほど基質との親和性が高い。上の「競合・非競合・不競合」を押して、[I]/Ki を動かしてみよう。',
+        comp:'<strong>競合阻害</strong>：阻害剤が基質と同じ部位を取り合う。[S] を十分増やせば勝てるので <strong>Vmax は変わらず、Km が (1＋[I]/Ki) 倍に大きくなる</strong>。LBプロットは <strong>y軸上（1/Vmax）で交わる</strong>。',
+        nonc:'<strong>非競合阻害</strong>：阻害剤が基質とは別の部位に、E にも ES にも同じように結合する。<strong>Km は変わらず、Vmax が 1/(1＋[I]/Ki) に下がる</strong>。LBプロットは <strong>x軸上（−1/Km）で交わる</strong>。',
+        unc:'<strong>不競合阻害</strong>：阻害剤が <strong>ES複合体だけ</strong> に結合する。<strong>Vmax と Km が同じ割合で小さくなり</strong>、傾き Km/Vmax は変わらない。LBプロットは <strong>平行</strong> になる。'}[inh];
+      el.querySelector('.gread').innerHTML=`<p>${note}</p><div class="tw"><table><thead><tr><th></th><th>阻害なし</th><th>いま</th></tr></thead><tbody>
+        <tr><td>Vmax（y切片 1/Vmax）</td><td>${fx(V,1)}（${fx(1/V,4)}）</td><td>${fx(Va,1)}（${fx(1/Va,4)}）</td></tr>
+        <tr><td>Km（x切片 −1/Km）</td><td>${fx(K,2)}（−${fx(1/K,3)}）</td><td>${fx(Ka,2)}（−${fx(1/Ka,3)}）</td></tr>
+        <tr><td>LBの傾き Km/Vmax</td><td>${fx(K/V,4)}</td><td>${fx(Ka/Va,4)}</td></tr></tbody></table></div>`};
+    el.addEventListener('input',draw);
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-inh]');if(!b)return;inh=b.dataset.inh;el.querySelectorAll('[data-inh]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+    draw()},
+  lj(el){el.innerHTML=`<p class="gh">U(r) ＝ 4ε[(σ/r)¹² − (σ/r)⁶]。ε（井戸の深さ）と σ（U＝0 になる距離）を動かしてみよう。</p>
+      <div class="gctl">${slider('e','ε',0.5,2,0.1,1)}${slider('s','σ（Å）',2.5,4,0.1,3.4)}<label class="gchk"><input type="checkbox" checked data-t="parts">反発項と引力項も表示</label></div>
+      <div class="gplots one"><figure><figcaption>レナード・ジョーンズポテンシャル</figcaption><div class="g1"></div></figure></div><div class="gread" aria-live="polite"></div>`;
+    const draw=()=>{const v=gVals(el),e=v.e,s=v.s,parts=el.querySelector('[data-t=parts]').checked;
+      el.querySelectorAll('output').forEach(o=>{o.textContent=fx(v[o.previousElementSibling.dataset.k],1)});
+      const R=rng(1.5,8,260),rep=R.map(r=>[r,4*e*Math.pow(s/r,12)]),att=R.map(r=>[r,-4*e*Math.pow(s/r,6)]),U=R.map((r,i)=>[r,rep[i][1]+att[i][1]]),rm=Math.pow(2,1/6)*s;
+      el.querySelector('.g1').innerHTML=svgPlot({label:'U 対 r のグラフ',x0:0,x1:8,y0:-2.4,y1:2.4,xl:'原子間距離 r（Å）',yl:'U',
+        xt:[[2,'2'],[4,'4'],[6,'6'],[8,'8']],yt:[[2,'+2'],[-2,'−2'],[-1,'−1']],
+        lines:(parts?[{p:rep,c:'rep'},{p:att,c:'att'}]:[]).concat([{p:[[rm,-e],[rm,0]],c:'guide'},{p:U}]),
+        dots:[[rm,-e],[s,0,'ref']],
+        texts:[[rm,-e,`最小 r＝${fx(rm,2)} Å、U＝−${fx(e,1)}`,0,20,'hl','middle'],[s,0,'σ',-4,-8,'','end']].concat(parts?[[2.6,2.05,'反発項 ∝ r⁻¹²',0,0,'rep'],[2.9,-2.1,'引力項 ∝ r⁻⁶',0,0,'att']]:[])});
+      el.querySelector('.gread').innerHTML=`<p>最小になる距離は <strong>r ＝ 2^(1/6)σ ≒ 1.12σ ＝ ${fx(rm,2)} Å</strong>、そのとき <strong>U ＝ −ε ＝ −${fx(e,1)}</strong>。極大はなく、r が大きくなると下から0に近づく。</p>
+        <p>力は F ＝ −dU/dr（曲線の傾きの逆）。最小点より近いと <strong>反発</strong>、遠いと <strong>引力</strong>。最小点では力0。</p>
+        <p>過去問の形 E ＝ (A/r)¹² − (B/r)⁶ なら、最小は r ＝ 2^(1/6)·A²/B、E ＝ −B¹²/(4A¹²)。</p>`};
+    el.addEventListener('input',draw);el.addEventListener('change',draw);draw()},
+  kd(el){el.innerHTML=`<p class="gh">ΔG° を変えると Kd が決まり、遊離薬物濃度 [L] での占有率 ＝ [L]/([L]＋Kd) が決まります（25℃）。</p>
+      <div class="gctl">${slider('g','ΔG°',-60,-15,0.1,-40)}${slider('L','log[L]',-12,-3,0.25,-8)}<div class="gbtns"><button type="button" class="chip" data-d="-5.7">ΔG° を −5.7</button><button type="button" class="chip" data-d="5.7">ΔG° を ＋5.7</button></div></div>
+      <div class="gplots one"><figure><figcaption>占有率と遊離薬物濃度</figcaption><div class="g1"></div></figure></div><div class="gread" aria-live="polite"></div>`;
+    const M=c=>{const u=[[1e-3,'mM'],[1e-6,'µM'],[1e-9,'nM'],[1e-12,'pM']].find(x=>c>=x[0]*0.9995)||[1e-12,'pM'];const v=c/u[0];return (v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2))+' '+u[1]};
+    const draw=()=>{const v=gVals(el),RT=8.314*298/1000,Kd=Math.exp(v.g/RT),L=Math.pow(10,v.L),occ=L/(L+Kd);
+      el.querySelectorAll('output').forEach(o=>{const k=o.previousElementSibling.dataset.k;o.textContent=k==='L'?M(L):fx(v.g,1)+' kJ/mol'});
+      const X=rng(-12,-3,180),cur=X.map(x=>[x,100*Math.pow(10,x)/(Math.pow(10,x)+Kd)]);
+      el.querySelector('.g1').innerHTML=svgPlot({label:'占有率 対 log[L] のグラフ',x0:-12,x1:-3,y0:0,y1:105,xl:'遊離薬物濃度 [L]（対数）',yl:'占有率 %',
+        xt:[[-12,'1 pM'],[-9,'1 nM'],[-6,'1 µM'],[-3,'1 mM']],yt:[[50,'50'],[100,'100']],
+        lines:[{p:[[-12,50],[-3,50]],c:'guide'},{p:[[Math.log10(Kd),0],[Math.log10(Kd),50]],c:'guide'},{p:cur}],
+        dots:[[v.L,occ*100],[Math.log10(Kd),50,'ref']],texts:[[Math.log10(Kd),50,'Kd',-6,-8,'','end'],[v.L,occ*100,fx(occ*100,1)+'%',6,occ>0.85?16:-8,'hl']]});
+      el.querySelector('.gread').innerHTML=`<p><strong>Kd ＝ exp(ΔG°/RT) ＝ ${M(Kd)}</strong>。[L] ＝ ${M(L)} のとき <strong>占有率 ${fx(occ*100,1)}%</strong>。[L] ＝ Kd なら50%。</p>
+        <p>ΔG° を <strong>5.7 kJ/mol</strong> 負にすると Kd が1/10になり、曲線が1桁左へずれる（同じ占有率に必要な濃度が1/10）。</p>`};
+    el.addEventListener('input',draw);
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=el.querySelector('[data-k=g]');i.value=Math.max(-60,Math.min(-15,+i.value+(+b.dataset.d)));draw()});
+    draw()}};
+function mountGraphs(root){root.querySelectorAll('.gw[data-g]').forEach(el=>{const f=GRAPH[el.dataset.g];if(f&&!el.dataset.on){el.dataset.on='1';f(el)}})}
 
 /* ---------- drill ---------- */
 let dr={lec:'',unit:'',past:false,review:false},cur=null,order=[],sel=new Set(),done=false,numVal='',lastOk=false,popId=null;
@@ -911,11 +1038,16 @@ function submit(){if(!cur||done)return;let ok;
 function choose(ci){if(!cur||done||isNum(cur))return;const ans=ansOf(cur);
   if(ans.length===1){sel=new Set([ci]);submit();return}
   sel.has(ci)?sel.delete(ci):sel.add(ci);renderQ()}
-function pocket(q,curId){const p=st(q),s=SN[q.s];let k='new';if(p)k=p.ok===false?'weak':p.b>=2?'ok':'learn';
-  return `<button class="pk ${k}${curId===q.id?' cur':''}${popId===q.id?' pop':''}" style="--c:${s.c}" data-act="pk" data-id="${esc(q.id)}" aria-label="${esc((q.u||s.n)+'：'+q.q.slice(0,30))}" title="${esc(q.q.slice(0,40))}"><i></i></button>`}
+const STL={ok:'習得',learn:'覚えかけ',weak:'要復習',new:'未着手'};
+const stOf=q=>{const p=st(q);return !p?'new':p.ok===false?'weak':p.b>=2?'ok':'learn'};
+/* 進み具合：4つの状態の割合を1本の帯と数で見せる */
+function mixHTML(list){const n={ok:0,learn:0,weak:0,new:0};list.forEach(q=>n[stOf(q)]++);const t=list.length||1;
+  return `<div class="mbar" role="img" aria-label="${Object.keys(n).map(k=>STL[k]+' '+n[k]+'問').join('、')}">${Object.keys(n).map(k=>n[k]?`<i class="${k}" style="width:${n[k]/t*100}%"></i>`:'').join('')}</div><ul class="legend">${Object.keys(n).map(k=>`<li><span class="dot ${k}"></span>${STL[k]}<b>${n[k]}</b></li>`).join('')}</ul>`}
+function qrow(q,i,curId){const k=stOf(q),c=curId===q.id;
+  return `<li><button class="qi${c?' cur':''}" data-act="pk" data-id="${esc(q.id)}"${c?' aria-current="true"':''}><span class="qn">${i+1}</span><span class="dot ${k}" title="${STL[k]}"></span><span class="qt">${esc(q.q)}</span><span class="vh">（${STL[k]}）</span></button></li>`}
 function renderSheet(){const p=pool();$('#sheetTitle').textContent=(dr.lec?dr.lec+'・':'')+(dr.unit?unitLabel(dr.unit):dr.lec?'全単元':'すべての単元')+(dr.past?'（過去問・国試）':'');$('#sheetCount').textContent=p.filter(mast).length+' / '+p.length+' 習得';
-  const sh=$('#sheet');sh.style.setProperty('--c',SN[curS].c);sh.classList.toggle('dense',p.length>60);sh.innerHTML=p.map(q=>pocket(q,cur&&cur.id)).join('')}
-async function askAI(q,box,btn){box.hidden=false;box.textContent='考えています…';btn.disabled=true;
+  $('#mix').innerHTML=mixHTML(p);const sh=$('#sheet');sh.innerHTML=p.map((q,i)=>qrow(q,i,cur&&cur.id)).join('');
+  const c=sh.querySelector('.cur');if(c){const li=c.parentElement;if(li.offsetTop<sh.scrollTop||li.offsetTop+li.offsetHeight>sh.scrollTop+sh.clientHeight)sh.scrollTop=li.offsetTop-sh.clientHeight/3}}async function askAI(q,box,btn){box.hidden=false;box.textContent='考えています…';btn.disabled=true;
   const prompt=`あなたは薬学部の講師です。次の問題を薬学部2年生向けに日本語で解説してください。正答の根拠、${isNum(q)?'計算の手順':'各誤答選択肢が誤りである理由'}、あわせて覚えるべきポイントを、見出しを使わず短い段落と「・」の箇条書きで400字程度にまとめてください。Markdown記号は使わないでください。\n\n科目：${SN[q.s].n}\n問題：${q.q}\n${isNum(q)?'':'選択肢：\n'+q.ch.map((c,i)=>(i+1)+'. '+c).join('\n')+'\n'}正答：${ansText(q)}\n参考解説：${q.x||'なし'}`;
   try{const r=await sampleFn(prompt,{onText:({text})=>{if(box.isConnected)box.textContent=text}});if(box.isConnected)box.textContent=r.text}
   catch(e){box.textContent=e&&e.code==='rate_limited'?'混み合っています。少し待ってからもう一度押してください。':'AIの解説を取得できませんでした。';if(e&&e.code==='not_granted')sampleFn=null}
@@ -942,58 +1074,80 @@ function renderPast(){const el=$('#p-past'),list=EXAMS[curS]||[];
 /* ---------- past exams: run ---------- */
 let xConfirm=false;
 const xq=()=>EXQ[run.ids[run.i]];
-function startRun(exId,mode,ids){const e=exById(exId);if(!e)return;run={ex:exId,mode,ids:ids&&ids.length?ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},fin:false,t:Date.now(),sub:!!(ids&&ids.length)};xConfirm=false;saveLocal();
+function startRun(exId,mode,ids){const e=exById(exId);if(!e)return;run={ex:exId,mode,ids:ids&&ids.length?ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},txt:{},show:{},fin:false,t:Date.now(),sub:!!(ids&&ids.length)};xConfirm=false;saveLocal();
   const h=subjHash(e.s,'past',exId);if(location.hash===h)route();else location.hash=h}
 const xlab=(e,q)=>e.virtual?(q.year?`${q.year}年度 問${q.n}`:String(q.src||'')):`問${q.n}`;
+/* 記述式（q.t==='w'）：自分の答えを書く → 解答例を見る → 自分で「できた／できなかった」をつける */
+const hasAns=id=>{const q=EXQ[id];return isW(q)?!!String((run.txt||{})[id]||'').trim():(run.ans[id]||[]).length>0};
+const wAnsHTML=q=>`<div class="wans"><h3>解答例</h3><p>${esc(q.ans)}</p>${(q.kp||[]).length?`<h4>採点のポイント</h4><ul>${q.kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}</div>`;
+const xExpHTML=q=>q.x||q.memo?`<div class="exp">${q.x?`<h3>解説</h3><p>${esc(q.x)}</p>`:''}${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}<div class="ai" hidden></div></div>`:'';
 function renderExam(){const el=$('#p-exam'),e=exById(R.x);
   if(!e||e.s!==curS){el.innerHTML=`<div class="empty"><h2>この過去問は見つかりません</h2><p><a class="btn" href="${subjHash(curS,'past')}">過去問の一覧へ</a></p></div>`;return}
-  if(!run||run.ex!==e.id||!run.ids.length||run.ids.some(id=>!EXQ[id])){run={ex:e.id,mode:'learn',ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},fin:false,t:Date.now(),sub:false};saveLocal()}
+  if(!run||run.ex!==e.id||!run.ids.length||run.ids.some(id=>!EXQ[id])){run={ex:e.id,mode:'learn',ids:e.qs.map(q=>q.id),i:0,ans:{},chk:{},txt:{},show:{},fin:false,t:Date.now(),sub:false};saveLocal()}
+  run.txt=run.txt||{};run.show=run.show||{};
   if(run.i>=run.ids.length)run.i=0;
   if(run.fin){el.innerHTML=resultHTML(e);return}
-  const learn=run.mode==='learn',q=xq(),ans=ansOf(q),need=ans.length,mine=run.ans[q.id]||[],checked=learn&&(q.id in run.chk),last=run.i===run.ids.length-1;
-  const answered=run.ids.filter(id=>learn?(id in run.chk):(run.ans[id]||[]).length).length,un=run.ids.length-answered;
-  const nav=run.ids.map((id,i)=>{const x=EXQ[id];let k='';if(learn&&(id in run.chk))k=run.chk[id]?'r':'w';else if(!learn&&(run.ans[id]||[]).length)k='a';
+  const learn=run.mode==='learn',q=xq(),w=isW(q),ans=w?[]:ansOf(q),need=ans.length,mine=run.ans[q.id]||[],checked=learn&&(q.id in run.chk),last=run.i===run.ids.length-1;
+  const answered=run.ids.filter(id=>learn?(id in run.chk):hasAns(id)).length,un=run.ids.length-answered;
+  const nav=run.ids.map((id,i)=>{const x=EXQ[id];let k='';if(learn&&(id in run.chk))k=run.chk[id]?'r':'w';else if(!learn&&hasAns(id))k='a';
     return `<button class="nb ${k}${i===run.i?' cur':''}" data-act="xnav" data-i="${i}" aria-label="${esc(xlab(e,x))}"${i===run.i?' aria-current="true"':''}>${e.virtual?i+1:x.n}</button>`}).join('');
-  const choices=q.ch.map((c,ci)=>{const isA=ans.includes(ci),chose=mine.includes(ci);let cls=need>1?'multi':'';if(checked)cls=isA?'right':chose?'wrong':'dim';
-    return `<li><button class="ch ${cls}" data-act="xch" data-ci="${ci}" ${checked?'disabled':`aria-pressed="${chose}"`}><b>${ci+1}</b><span>${esc(c)}</span>${checked&&isA&&!chose?'<em>見落とし</em>':''}</button></li>`}).join('');
   const p=st(q),yrs=q.years&&q.years.length>1?`<span class="freq">${q.years.length}年分で出題（${q.years.join('・')}）</span>`:'';
-  const head=`<div class="qhead"><span class="tag" style="--c:${SN[curS].c}"><span class="num">${esc(xlab(e,q))}</span>　<span class="meta" style="font-weight:500">${esc(q.u||'')}</span></span><span class="meta">${yrs}${learn&&p?`　正解${p.c}・不正解${p.w}`:''}</span></div><p class="qtext">${esc(q.q)}</p>`;
-  let foot;
-  if(learn&&checked){const ok=run.chk[q.id];foot=`<div class="result ${ok?'ok':'ng'}"><strong>${ok?'正解':'不正解'}</strong>正答は ${ans.map(i=>i+1).join('・')}</div>
-    <div class="exp"><h3>解説</h3><p>${esc(q.x||'解説は登録されていません。')}</p>${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}<div class="ai" hidden></div></div>
-    <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${pointLink(q)}${sampleFn?'<button class="btn" data-act="xask">AIにくわしく聞く</button>':''}</div>`}
-  else if(learn){foot=`<div class="acts">${need>1?`<button class="btn pri" data-act="xcheck" ${mine.length!==need?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="xnext">${last?'結果を見る':'あとで解く'}</button></div>`}
-  else{foot=`<div class="acts"><button class="btn" data-act="xprev" ${run.i===0?'disabled':''}>← 前へ</button>${last?`<button class="btn pri" data-act="xfin">${xConfirm&&un?`未回答が${un}問あります。採点する`:'採点する'}</button>`:`<button class="btn pri" data-act="xnext">次へ →<kbd>Enter</kbd></button>`}</div>`}
+  const head=`<div class="qhead"><span class="tag" style="--c:${SN[curS].c}"><span class="num">${esc(xlab(e,q))}</span>　<span class="meta" style="font-weight:500">${esc(q.u||'')}${w?'・記述':''}</span></span><span class="meta">${yrs}${learn&&p?(w?`　できた${p.c}・できなかった${p.w}`:`　正解${p.c}・不正解${p.w}`):''}</span></div><p class="qtext">${esc(q.q)}</p>`;
+  let body,foot;
+  if(w){const shown=checked||run.show[q.id];
+    body=`<label class="wlab" for="wIn">自分の答え<small>書かずに解答例を見てもかまいません</small></label><textarea id="wIn" rows="6"${checked?' readonly':''}>${esc(run.txt[q.id]||'')}</textarea>${learn&&shown?wAnsHTML(q):''}`;
+    if(learn&&checked){const ok=run.chk[q.id];foot=`<div class="result ${ok?'ok':'ng'}"><strong>${ok?'できた':'できなかった'}</strong>自己採点</div>${xExpHTML(q)}
+      <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${pointLink(q)}</div>`}
+    else if(learn&&shown){foot=`${xExpHTML(q)}<p class="howto">解答例と採点のポイントにくらべて、自分で採点してください。</p><div class="acts"><button class="btn pri" data-act="xself" data-ok="1">できた</button><button class="btn ng" data-act="xself" data-ok="0">できなかった</button>${pointLink(q)}</div>`}
+    else if(learn){foot=`<div class="acts"><button class="btn pri" data-act="xshow" id="xshow">解答例を見る<kbd>Enter</kbd></button><button class="btn" data-act="xnext">${last?'結果を見る':'あとで解く'}</button></div>`}}
+  else{const choices=q.ch.map((c,ci)=>{const isA=ans.includes(ci),chose=mine.includes(ci);let cls=need>1?'multi':'';if(checked)cls=isA?'right':chose?'wrong':'dim';
+      return `<li><button class="ch ${cls}" data-act="xch" data-ci="${ci}" ${checked?'disabled':`aria-pressed="${chose}"`}><b>${ci+1}</b><span>${esc(c)}</span>${checked&&isA&&!chose?'<em>見落とし</em>':''}</button></li>`}).join('');
+    body=`${need>1&&!checked?`<p class="howto">正しいものを${need}つ選んでください。${learn?'選んだら「解答する」で答え合わせ。':''}</p>`:''}<ol class="choices">${choices}</ol>`;
+    if(learn&&checked){const ok=run.chk[q.id];foot=`<div class="result ${ok?'ok':'ng'}"><strong>${ok?'正解':'不正解'}</strong>正答は ${ans.map(i=>i+1).join('・')}</div>
+      <div class="exp"><h3>解説</h3><p>${esc(q.x||'解説は登録されていません。')}</p>${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}<div class="ai" hidden></div></div>
+      <div class="acts"><button class="btn pri" data-act="xnext" id="xnext">${last?'結果を見る':'次の問題'}<kbd>Enter</kbd></button>${pointLink(q)}${sampleFn?'<button class="btn" data-act="xask">AIにくわしく聞く</button>':''}</div>`}
+    else if(learn){foot=`<div class="acts">${need>1?`<button class="btn pri" data-act="xcheck" ${mine.length!==need?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="xnext">${last?'結果を見る':'あとで解く'}</button></div>`}}
+  if(!learn){foot=`<div class="acts"><button class="btn" data-act="xprev" ${run.i===0?'disabled':''}>← 前へ</button>${last?`<button class="btn pri" data-act="xfin">${xConfirm&&un?`未回答が${un}問あります。採点する`:'採点する'}</button>`:`<button class="btn pri" data-act="xnext">次へ →<kbd>Enter</kbd></button>`}</div>`}
   el.innerHTML=`<div class="xbar"><a class="btn sm" href="${e.back||subjHash(curS,'past')}">← ${e.back?'授業回へ':'一覧'}</a><div class="xt"><b>${esc(e.title)}</b><span>${learn?'一問ずつ答え合わせ':'本番形式（最後にまとめて採点）'}${run.sub?'・選んだ問題だけ':''}</span></div>
       <div class="xprog"><span>${answered}/${run.ids.length}</span><div><i style="width:${pctOf(answered,run.ids.length)}%"></i></div></div>
       <button class="btn sm${learn?'':' pri'}" data-act="xfin">${xConfirm&&un?`未回答${un}問。採点する`:learn?'終了して結果を見る':'採点する'}</button></div>
     <div class="nbs" aria-label="問題番号">${nav}</div>
-    <div class="xgrid"><article class="card" aria-live="polite">${head}${need>1&&!checked?`<p class="howto">正しいものを${need}つ選んでください。${learn?'選んだら「解答する」で答え合わせ。':''}</p>`:''}<ol class="choices">${choices}</ol>${foot}</article></div>`}
-function xChoose(ci){const q=xq(),learn=run.mode==='learn';if(learn&&(q.id in run.chk))return;const need=ansOf(q).length;let a=(run.ans[q.id]||[]).slice();
+    <div class="xgrid"><article class="card" aria-live="polite">${head}${body}${foot}</article></div>`}
+function xChoose(ci){const q=xq(),learn=run.mode==='learn';if(isW(q)||learn&&(q.id in run.chk))return;const need=ansOf(q).length;let a=(run.ans[q.id]||[]).slice();
   if(need===1)a=[ci];else{a=a.includes(ci)?a.filter(x=>x!==ci):a.concat(ci);if(a.length>need)a.shift()}
   run.ans[q.id]=a;xConfirm=false;if(learn&&need===1){xCheck();return}saveLocal();renderExam()}
-function xCheck(){const q=xq(),a=run.ans[q.id]||[];if(a.length!==ansOf(q).length)return;const ok=same(a,ansOf(q));run.chk[q.id]=ok;record(q,ok);saveLocal();renderExam();renderSubjHead();const n=$('#xnext');if(n)n.focus({preventScroll:true})}
+function xCheck(){const q=xq();if(isW(q))return;const a=run.ans[q.id]||[];if(a.length!==ansOf(q).length)return;const ok=same(a,ansOf(q));run.chk[q.id]=ok;record(q,ok);saveLocal();renderExam();renderSubjHead();const n=$('#xnext');if(n)n.focus({preventScroll:true})}
+function xSelf(ok){const q=xq();if(!q||!isW(q)||run.mode!=='learn')return;run.chk[q.id]=ok;record(q,ok);saveLocal();renderExam();renderSubjHead();const n=$('#xnext');if(n)n.focus({preventScroll:true})}
+function xGrade(id,ok){const q=EXQ[id];if(!q||!run||!run.fin||!run.res)return;run.chk[id]=ok;run.res[id]=ok;record(q,ok);
+  const l=att[run.ex]||[],a=l[l.length-1];if(a){a.score=run.ids.filter(i=>run.res[i]).length;a.wrong=run.ids.filter(i=>!run.res[i]);remote('att',run.ex,{id:run.ex,list:l})}
+  saveLocal();renderExam();renderSubjHead()}
 function xGo(i){run.i=Math.max(0,Math.min(run.ids.length-1,i));xConfirm=false;saveLocal();renderExam();const c=$('#p-exam .card');if(c&&c.getBoundingClientRect().top<60)c.scrollIntoView({block:'start'})}
 function xNext(){if(run.mode==='learn'&&run.i===run.ids.length-1){xFinish(true);return}xGo(run.i+1)}
-function xFinish(force){const learn=run.mode==='learn';const un=run.ids.filter(id=>learn?!(id in run.chk):!(run.ans[id]||[]).length).length;
+function xFinish(force){const learn=run.mode==='learn';const un=run.ids.filter(id=>learn?!(id in run.chk):!hasAns(id)).length;
   if(un&&!force&&!xConfirm){xConfirm=true;renderExam();return}
-  const res={};run.ids.forEach(id=>{const q=EXQ[id];if(learn)res[id]=run.chk[id]===true;else{const a=run.ans[id]||[];const ok=a.length>0&&same(a,ansOf(q));res[id]=ok;if(a.length)record(q,ok)}});
+  const res={};run.ids.forEach(id=>{const q=EXQ[id];if(learn||isW(q))res[id]=run.chk[id]===true;else{const a=run.ans[id]||[];const ok=a.length>0&&same(a,ansOf(q));res[id]=ok;if(a.length)record(q,ok)}});
   const score=run.ids.filter(id=>res[id]).length;run.res=res;run.fin=true;xConfirm=false;
   const rec={t:Date.now(),mode:run.mode,total:run.ids.length,score,wrong:run.ids.filter(id=>!res[id]),sub:run.sub};
   (att[run.ex]=att[run.ex]||[]).push(rec);if(att[run.ex].length>30)att[run.ex].shift();remote('att',run.ex,{id:run.ex,list:att[run.ex]});
   saveLocal();renderExam();renderSubjHead();window.scrollTo(0,0)}
 function resultHTML(e){const res=run.res||{},ids=run.ids,score=ids.filter(id=>res[id]).length,p=pctOf(score,ids.length),wrong=ids.filter(id=>!res[id]);
+  const pend=ids.filter(id=>isW(EXQ[id])&&!(id in run.chk)).length;
   const units=[];ids.forEach(id=>{const u=EXQ[id].u||'その他';let o=units.find(x=>x.u===u);if(!o)units.push(o={u,n:0,k:0});o.n++;if(res[id])o.k++});
-  const rows=ids.map(id=>{const q=EXQ[id],a=run.ans[id]||[],ok=res[id],ans=ansOf(q);
+  const rows=ids.map(id=>{const q=EXQ[id],ok=res[id];
+    if(isW(q)){const g=id in run.chk,txt=String((run.txt||{})[id]||'');
+      return `<details class="rv ${g?(ok?'ok':'ng'):'pend'}"${g?'':' open'}><summary><span class="mk" aria-label="${g?(ok?'できた':'できなかった'):'自己採点待ち'}">${g?(ok?'○':'×'):'？'}</span><b class="num">${esc(xlab(e,q))}</b><span class="u">${esc(q.u||'')}</span><span class="qs">${esc(q.q)}</span>${g?'':'<span class="un">採点待ち</span>'}</summary>
+        <div class="rvb"><p class="qtext">${esc(q.q)}</p><div class="wmine"><h3>あなたの答え</h3><p>${txt.trim()?esc(txt):'（書いていません）'}</p></div>${wAnsHTML(q)}${xExpHTML(q)}
+        ${g?'':`<div class="acts"><button class="btn pri sm" data-act="xgrade" data-id="${esc(id)}" data-ok="1">できた</button><button class="btn ng sm" data-act="xgrade" data-id="${esc(id)}" data-ok="0">できなかった</button></div>`}</div></details>`}
+    const a=run.ans[id]||[],ans=ansOf(q);
     return `<details class="rv ${ok?'ok':'ng'}"><summary><span class="mk" aria-label="${ok?'正解':'不正解'}">${ok?'○':'×'}</span><b class="num">${esc(xlab(e,q))}</b><span class="u">${esc(q.u||'')}</span><span class="qs">${esc(q.q)}</span>${a.length?'':'<span class="un">未回答</span>'}</summary>
       <div class="rvb"><p class="qtext">${esc(q.q)}</p><ol class="choices">${q.ch.map((c,ci)=>`<li class="rc ${ans.includes(ci)?'right':a.includes(ci)?'wrong':''}"><b>${ci+1}</b><span>${esc(c)}</span>${a.includes(ci)?'<em>あなたの解答</em>':''}</li>`).join('')}</ol>
       <div class="exp"><h3>解説</h3><p>${esc(q.x||'解説は登録されていません。')}</p>${q.memo?`<p class="memo">メモ：${esc(q.memo)}</p>`:''}</div></div></details>`}).join('');
   return `<div class="xbar"><a class="btn sm" href="${e.back||subjHash(curS,'past')}">← ${e.back?'授業回へ':'一覧'}</a><div class="xt"><b>${esc(e.title)}</b><span>結果</span></div></div>
-  <div class="rhero"><span class="ring" style="--p:${p};--c2:${SN[curS].c2}"><b>${p}<small>%</small></b></span><div><h2>${run.mode==='test'?'本番形式':'一問ずつ'}${run.sub?'・選んだ問題だけ':''}</h2><div class="big">${score}<small> / ${ids.length}</small></div><p>${p>=80?'よくできています。間違えた問題だけ解き直して仕上げましょう。':p>=60?'あと少し。下の一覧で間違えたところを確かめましょう。':'まずは間違えた問題の解説を読んで、一問ずつ解き直しましょう。'}</p></div></div>
-  <div class="acts" style="margin:0 0 24px">${wrong.length?`<button class="btn pri" data-act="start" data-ex="${esc(e.id)}" data-mode="learn" data-ids="wrong">間違えた${wrong.length}問を解き直す</button>`:''}<button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="learn">一問ずつもう一度</button><button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="test">本番形式でもう一度</button></div>
+  <div class="rhero"><span class="ring" style="--p:${p};--c2:${SN[curS].c2}"><b>${p}<small>%</small></b></span><div><h2>${run.mode==='test'?'本番形式':'一問ずつ'}${run.sub?'・選んだ問題だけ':''}</h2><div class="big">${score}<small> / ${ids.length}</small></div><p>${pend?`記述問題が${pend}問、自己採点待ちです。下の一覧で解答例とくらべて「できた／できなかった」を押すと得点に入ります。`:p>=80?'よくできています。間違えた問題だけ解き直して仕上げましょう。':p>=60?'あと少し。下の一覧で間違えたところを確かめましょう。':'まずは間違えた問題の解説を読んで、一問ずつ解き直しましょう。'}</p></div></div>
+  <div class="acts" style="margin:0 0 24px">${wrong.length&&!pend?`<button class="btn pri" data-act="start" data-ex="${esc(e.id)}" data-mode="learn" data-ids="wrong">間違えた${wrong.length}問を解き直す</button>`:''}<button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="learn">一問ずつもう一度</button><button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="test">本番形式でもう一度</button></div>
   <div class="two"><div class="panel"><h2>単元ごとの正答</h2><ul class="ubars">${units.map(o=>`<li><span>${esc(o.u)}</span><span class="pbar"><i style="width:${pctOf(o.k,o.n)}%"></i></span><b>${o.k}/${o.n}</b></li>`).join('')}</ul></div>
   <div class="panel"><h2>この過去問の記録</h2>${(att[e.id]||[]).length?`<div class="scroll"><table><thead><tr><th>日付</th><th>形式</th><th class="n">得点</th></tr></thead><tbody>${(att[e.id]||[]).slice().reverse().slice(0,8).map(a=>`<tr><td>${fmtD(a.t)}</td><td>${a.mode==='test'?'本番形式':'一問ずつ'}${a.sub?'（一部）':''}</td><td class="n">${a.score}/${a.total}</td></tr>`).join('')}</tbody></table></div>`:''}</div></div>
-  <div class="panel"><h2>問題ごとの答え合わせ</h2><p class="sub">行を押すと、選択肢と解説が開きます。</p>${rows}</div>`}
+  <div class="panel"><h2>問題ごとの答え合わせ</h2><p class="sub">行を押すと、${pend?'解答例と':'選択肢と'}解説が開きます。</p>${rows}</div>`}
 
 /* ---------- flashcards ---------- */
 let fq=null,flip=false;
@@ -1002,8 +1156,8 @@ const pickCard=excl=>pickFrom(cardPool(),excl);
 function showCard(q){fq=q;flip=false;renderCard()}
 function renderCard(){const el=$('#fc');if(!fq){el.innerHTML=`<div class="empty"><h2>カードがありません</h2></div>`;return}
   const ans=ansOf(fq);
-  const chs=isNum(fq)?'':`<ol>${fq.ch.map((c,i)=>`<li class="${flip&&ans.includes(i)?'a':''}">${esc(c)}</li>`).join('')}</ol>`;
-  el.innerHTML=`<div class="fcard ${flip?'back':''}" id="fcard" tabindex="0" role="button" aria-label="カードをめくる" data-act="flip"><span class="tag" style="--c:${SN[fq.s].c}">${esc(fq.u||'')}${fq.ex?'　'+esc(fq.src):''}</span><p class="front">${esc(fq.q)}</p>${chs}${flip?(isNum(fq)?`<p class="ans">${esc(ansText(fq))}</p>`:'')+`<p class="fx">${esc(fq.x||'')}</p>`:'<p class="hint">タップするか Space で答えを見る</p>'}</div>
+  const chs=isNum(fq)||isW(fq)?'':`<ol>${fq.ch.map((c,i)=>`<li class="${flip&&ans.includes(i)?'a':''}">${esc(c)}</li>`).join('')}</ol>`;
+  el.innerHTML=`<div class="fcard ${flip?'back':''}" id="fcard" tabindex="0" role="button" aria-label="カードをめくる" data-act="flip"><span class="tag" style="--c:${SN[fq.s].c}">${esc(fq.u||'')}${fq.ex?'　'+esc(fq.src):''}</span><p class="front">${esc(fq.q)}</p>${chs}${flip?(isNum(fq)||isW(fq)?`<p class="ans">${esc(ansText(fq))}</p>`:'')+`<p class="fx">${esc(fq.x||'')}</p>`:'<p class="hint">タップするか Space で答えを見る</p>'}</div>
   <div class="acts">${flip?'<button class="btn ng" data-act="fcno">まだ覚えていない<kbd>1</kbd></button><button class="btn pri" data-act="fcyes">覚えた<kbd>2</kbd></button>':'<button class="btn pri" data-act="flip">答えを見る<kbd>Space</kbd></button>'}</div>
   <p class="sub" style="margin-top:14px">演習問題と過去問（重複を除く）から、復習の時期が来たものを先に出します。</p>`}
 function cardRate(ok){if(!fq)return;record(fq,ok);renderSubjHead();showCard(pickCard(fq.id))}
@@ -1012,8 +1166,8 @@ function cardRate(ok){if(!fq)return;record(fq,ok);renderSubjHead();showCard(pick
 function renderStats(){const s=SN[curS],d=bank().filter(q=>q.s===curS),ex=EXAMS[curS]||[],uq=uniqLatest(ex),all=d.concat(uq);
   const ulist=(qs)=>unitsOf(qs).map(u=>{const x=qs.filter(q=>q.u===u);return `<li><span>${esc(u)}</span><span>${x.filter(mast).length}/${x.length}・${rate(x)}</span></li>`}).join('');
   const wk=all.filter(q=>{const p=st(q);return p&&p.w>0}).sort((a,b)=>(st(b).w-st(b).c)-(st(a).w-st(a).c)||st(b).w-st(a).w).slice(0,15);
-  $('#stats').innerHTML=`<div class="two"><div class="panel"><h2>演習問題</h2><p class="sub">${d.filter(mast).length} / ${d.length} 習得・正答率 ${rate(d)}　「習得」は2回以上続けて正解した問題です。</p><div class="pbar"><i style="width:${pctOf(d.filter(mast).length,d.length)}%"></i></div>${lecturesOf(curS).length?`<h3 style="font-size:15px;margin:14px 0 0">授業回ごと</h3><ul class="units">${lecturesOf(curS).map(x=>`<li><span>${esc(x.key)} ${esc(x.title)}</span><span>${x.qs.filter(mast).length}/${x.qs.length}・${rate(x.qs)}</span></li>`).join('')}</ul><h3 style="font-size:15px;margin:14px 0 0">単元ごと</h3>`:''}<ul class="units">${ulist(d)}</ul><div class="sheet mini" style="margin-top:14px;--c:${s.c}">${d.map(q=>pocket(q)).join('')}</div></div>
-    <div class="panel"><h2>過去問</h2>${ex.length?`<p class="sub">${uq.filter(mast).length} / ${uq.length} 習得（重複を除く）・正答率 ${rate(uq)}</p><div class="pbar"><i style="width:${pctOf(uq.filter(mast).length,uq.length)}%"></i></div>
+  $('#stats').innerHTML=`<div class="two"><div class="panel"><h2>演習問題</h2><p class="sub">${d.filter(mast).length} / ${d.length} 習得・正答率 ${rate(d)}　「習得」は2回以上続けて正解した問題です。</p><div class="pbar"><i style="width:${pctOf(d.filter(mast).length,d.length)}%"></i></div>${lecturesOf(curS).length?`<h3 style="font-size:15px;margin:14px 0 0">授業回ごと</h3><ul class="units">${lecturesOf(curS).map(x=>`<li><span>${esc(x.key)} ${esc(x.title)}</span><span>${x.qs.filter(mast).length}/${x.qs.length}・${rate(x.qs)}</span></li>`).join('')}</ul><h3 style="font-size:15px;margin:14px 0 0">単元ごと</h3>`:''}<ul class="units">${ulist(d)}</ul><div style="margin-top:14px">${mixHTML(d)}</div></div>
+    <div class="panel"><h2>過去問</h2>${ex.length?`<p class="sub">${uq.filter(mast).length} / ${uq.length} 習得（重複を除く）・正答率 ${rate(uq)}</p><div style="margin-top:10px">${mixHTML(uq)}</div>
       <div class="scroll" style="margin-top:12px"><table><thead><tr><th>年度</th><th class="n">挑戦</th><th class="n">最高</th><th class="n">前回</th></tr></thead><tbody>${ex.map(e=>{const l=att[e.id]||[],b=bestOf(e.id),la=l[l.length-1];return `<tr><td><a href="${subjHash(curS,'past',e.id)}">${esc(e.title)}</a></td><td class="n">${l.length}</td><td class="n">${b?b.score+'/'+b.total:'—'}</td><td class="n">${la?la.score+'/'+la.total:'—'}</td></tr>`}).join('')}</tbody></table></div><ul class="units">${ulist(uq)}</ul>`:'<p class="sub">この科目の過去問はまだ登録されていません。</p>'}</div></div>
     <div class="panel"><h2>苦手な問題</h2>${wk.length?`<div class="scroll"><table><thead><tr><th>問題</th><th>出典</th><th class="n">正解</th><th class="n">不正解</th></tr></thead><tbody>${wk.map(q=>`<tr><td><button class="btn sm" style="font-weight:500;text-align:left" data-act="go" data-id="${esc(q.id)}">${esc(q.q)}</button></td><td style="white-space:nowrap">${esc(q.ex?q.src+' 問'+q.n:(q.u||''))}</td><td class="n">${st(q).c}</td><td class="n">${st(q).w}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">まだ間違えた問題はありません。</p>'}</div>`}
 
@@ -1066,7 +1220,7 @@ const ACT={
     if(b.dataset.one)ids=[b.dataset.one];if(b.dataset.ids==='last'){const l=att[ex]||[];ids=l.length?l[l.length-1].wrong.filter(id=>EXQ[id]):null}
     startRun(ex,b.dataset.mode,ids)},
   unitrun:()=>{const u=$('#xUnit');if(u)startRun(curS+'~u~'+u.value,'learn')},
-  xch:b=>xChoose(+b.dataset.ci),xcheck:()=>xCheck(),xnext:()=>xNext(),xprev:()=>xGo(run.i-1),xnav:b=>xGo(+b.dataset.i),xfin:()=>xFinish(false),
+  xch:b=>xChoose(+b.dataset.ci),xshow:()=>{const q=xq();if(!q)return;run.show=run.show||{};run.show[q.id]=true;saveLocal();renderExam()},xself:b=>xSelf(b.dataset.ok==='1'),xgrade:b=>xGrade(b.dataset.id,b.dataset.ok==='1'),xcheck:()=>xCheck(),xnext:()=>xNext(),xprev:()=>xGo(run.i-1),xnav:b=>xGo(+b.dataset.i),xfin:()=>xFinish(false),
   xask:b=>{const q=xq();if(q)askAI(q,$('#p-exam .ai'),b)},
   flip:()=>{if(!flip){flip=true;renderCard()}},fcno:()=>cardRate(false),fcyes:()=>cardRate(true),
   del:b=>delCustom(b.dataset.id),
@@ -1077,6 +1231,7 @@ $('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';dr.ori
 $('#dUnit').addEventListener('change',e=>{dr.unit=e.target.value;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dPast').onclick=()=>{dr.past=!dr.past;dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())};
 $('#dRv').onclick=()=>{dr.review=!dr.review;popId=null;renderDrillFilters();showQ(pickNext())};
+$('#p-exam').addEventListener('input',e=>{if(e.target.id==='wIn'&&run&&!run.fin){const q=xq();if(!q)return;run.txt=run.txt||{};run.txt[q.id]=e.target.value;saveLocal()}});
 $('#qcard').addEventListener('input',e=>{if(e.target.id==='numIn')numVal=e.target.value});
 $('#qcard').addEventListener('keydown',e=>{if(e.target.id==='numIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.metaKey||e.ctrlKey||e.altKey||R.v!=='subj')return;
@@ -1085,8 +1240,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
     else if(!done&&e.key==='Enter'&&!onBtn){const b=$('#submit');if(b&&!b.disabled){submit();e.preventDefault()}}
     else if(done&&e.key==='Enter'&&(!onBtn||e.target.id==='next')){ACT.next();e.preventDefault()}}
   else if(R.m==='past'&&R.x&&run&&!run.fin&&$('#p-exam .card')){const q=xq(),learn=run.mode==='learn',checked=learn&&(q.id in run.chk);
-    if(!checked&&/^[1-5]$/.test(e.key)&&+e.key<=q.ch.length){xChoose(+e.key-1);e.preventDefault()}
-    else if(e.key==='Enter'&&(!onBtn||onBtn.id==='xnext')){if(learn&&!checked){const a=run.ans[q.id]||[];if(a.length===ansOf(q).length){xCheck();e.preventDefault()}}else{if(!learn&&run.i===run.ids.length-1)return;xNext();e.preventDefault()}}
+    if(!checked&&!isW(q)&&/^[1-5]$/.test(e.key)&&+e.key<=q.ch.length){xChoose(+e.key-1);e.preventDefault()}
+    else if(e.key==='Enter'&&(!onBtn||onBtn.id==='xnext'||onBtn.id==='xshow')){if(isW(q)&&learn&&!checked){if(!(run.show||{})[q.id]){ACT.xshow();e.preventDefault()}}else if(learn&&!checked){const a=run.ans[q.id]||[];if(a.length===ansOf(q).length){xCheck();e.preventDefault()}}else{if(!learn&&run.i===run.ids.length-1)return;xNext();e.preventDefault()}}
     else if(!learn&&e.key==='ArrowRight'){xGo(run.i+1);e.preventDefault()}else if(!learn&&e.key==='ArrowLeft'){xGo(run.i-1);e.preventDefault()}}
   else if(R.m==='cards'&&fq){if(!flip&&(e.key===' '||e.key==='Enter')){flip=true;renderCard();e.preventDefault()}else if(flip&&e.key==='1')cardRate(false);else if(flip&&e.key==='2')cardRate(true)}});
 addEventListener('hashchange',route);
