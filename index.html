@@ -571,8 +571,7 @@ a.sc-n::after{content:"";position:absolute;inset:0}
 .pts td b{color:#fff;font-weight:700}
 .pts .warn{margin:10px 0 0;padding:9px 14px;background:rgba(180,83,9,.2);border-left:3px solid #fbbf24;font-size:14.5px;line-height:1.7}
 .pts .warn strong{color:#fde68a;margin-right:8px}
-.pts .rel{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--c2);text-decoration:none}
-.pts .rel:hover{text-decoration:underline}
+.relbox{margin-top:28px}.relbox h3{font-size:16px;margin:0 0 10px}.lsec .relbox .uchips{margin-bottom:0}
 .hideb .pts :is(li,td,.warn) b:not(.show){color:transparent;background:#9f1239;border-radius:2px;cursor:pointer;user-select:none}
 .hideb .pts :is(li,td,.warn) b.show{color:#fecdd3}
 .lnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -863,10 +862,13 @@ const topicGrid=tp=>`<div class="tgrid">${tp.map(t=>`<a href="${subjHash(curS,'t
 let hideB=false;
 /* 学習ポイントの表示（授業回とテーマ別まとめで共通） */
 const relN=(u,l)=>u?bank().filter(q=>q.s===curS&&q.u===u&&(!l||lecOf(q)===l)).length:0;
+/* 演習へのリンクは項目ごとに出さず、単元ごとに1つずつページの最後にまとめる */
+function relHTML(pts,l){const us=[...new Set(pts.map(p=>p.u).filter(Boolean))].map(u=>[u,relN(u,l)]).filter(x=>x[1]);
+  return us.length?`<div class="relbox"><h3>単元を選んで演習する</h3><div class="uchips">${us.map(([u,n])=>`<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(u)}">${esc(unitLabel(u))} <small>${n}問</small></a>`).join('')}</div></div>`:''}
 function ptsHTML(pts,l){const open=window.innerWidth>860;
   return `<div class="ptbar"><button class="chip rv" data-act="hideb" aria-pressed="${hideB}">暗記シート</button><span class="sub" id="hideMsg">${hideB?'隠れた語をタップすると見えます。':'押すと、色のついた重要語が隠れます。'}</span></div>
     ${pts.length>3?`<details class="toc"${open?' open':''}><summary>このページの項目（${pts.length}）</summary><ol>${pts.map((p,j)=>`<li><a href="#pt-${j+1}" data-act="jump" data-to="pt-${j+1}">${esc(p.h)}</a></li>`).join('')}</ol></details>`:''}
-    <div class="pts">${pts.map((p,j)=>{const n=relN(p.u,l);return `<article id="pt-${j+1}"><h4><span>${j+1}</span>${esc(p.h)}</h4>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.g?`<div class="gw" data-g="${esc(p.g)}"></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}${n?`<a class="rel" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(p.u)}">関連する演習 ${n}問を解く →</a>`:''}</article>`}).join('')}</div>`}
+    <div class="pts">${pts.map((p,j)=>`<article id="pt-${j+1}"><h4><span>${j+1}</span>${esc(p.h)}</h4>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.g?`<div class="gw" data-g="${esc(p.g)}"></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}</article>`).join('')}</div>${relHTML(pts,l)}`}
 /* 問題に対応する学習ポイントを探す：同じ単元の項目にしぼり、正答と解説に出る語の重なりで選ぶ */
 const ptText=p=>[p.h].concat(p.b||[],(p.t||[]).flat(),p.x||'').join(' ').replace(/\*\*/g,'');
 const wordsOf=s=>[...new Set(String(s||'').match(/[ァ-ヴー]{3,}|[A-Za-z][A-Za-z0-9₀-₉⁺⁻'′/+-]+|[一-龠]{2,}|\d+(?:\.\d+)?/g)||[])];
