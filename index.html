@@ -611,6 +611,14 @@ a.sc-n::after{content:"";position:absolute;inset:0}
 .ptb{padding:2px 0 8px}
 .foldb{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 @media (max-width:860px){.pts article{padding:4px 13px}}
+/* サクサク（短い問題） */
+.ses{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;font-size:13px;color:var(--mute)}
+.ses b{color:var(--hi);font-size:16px;margin:0 2px}
+.ses .hot,.ses .hot b{color:#cfba78}
+.btn.auto{position:relative}
+.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--hi);transform-origin:left;animation:autobar 1.6s linear forwards}
+@keyframes autobar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.btn.auto::after{animation:none;display:none}}
 </style>
 <script>
 window.QB={sets:{},exams:{},lec:{},files:[],
@@ -618,6 +626,10 @@ window.QB={sets:{},exams:{},lec:{},files:[],
   topic:function(k,key,t,o){(this.top[k]=this.top[k]||[]).push(Object.assign({key:key,title:t},o||{}))},
   lecture:function(k,key,t,o){(this.lec[k]=this.lec[k]||{})[key]=t;(this.lecx[k]=this.lecx[k]||{})[key]=o||{}},
   add:function(k,a){(this.sets[k]=this.sets[k]||[]).push.apply(this.sets[k],a)},
+  /* 短い問題：[単元, 問題, 正答, [誤答…], ひとこと解説]。id は問題文から作るので、順番を変えても記録が残る */
+  quick:function(k,lec,rows){this.add(k,rows.map(function(r){var h=5381,s=lec+r[1];for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;
+    var c=r[3].slice(),p=(h>>>7)%(c.length+1);c.splice(p,0,r[2]);
+    return {id:'qk-'+k+'-'+h.toString(36),qk:1,u:r[0],src:lec+'講義',q:r[1],ch:c,a:[p],x:r[4]||''}}))},
   exam:function(k,e){(this.exams[k]=this.exams[k]||[]).push(e)}};
 </script>
 <script src="data/manifest.js"></script>
@@ -656,6 +668,8 @@ window.QB={sets:{},exams:{},lec:{},files:[],
       <div class="filters">
         <select id="dLec" aria-label="授業回"></select>
         <select id="dUnit" aria-label="単元"></select>
+        <select id="dKind" aria-label="問題の形式"></select>
+        <button class="chip" id="dAuto" aria-pressed="true">正解なら自動で次へ</button>
         <button class="chip" id="dPast" aria-pressed="false">過去問・国試だけ <small id="dPastN"></small></button>
         <button class="chip rv" id="dRv" aria-pressed="false">復習待ちだけ <small id="dRvN"></small></button>
         <a class="chip" id="dCards">暗記カードで見る</a>
@@ -813,7 +827,8 @@ function route(){const prev=R;R=parse();
   if(R.v==='home')renderHome();
   else if(R.v==='make')renderMake();
   else{
-    if(R.s!==curS){curS=R.s;dr={lec:'',unit:'',past:false,review:false};cur=null;fq=null}
+    if(R.s!==curS){curS=R.s;dr=mkDr();cur=null;fq=null}
+    if(R.m!=='drill')stopAuto();
     const pane=R.m==='past'&&R.x?'exam':R.m;
     $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+pane);
     $('#v-subj').classList.toggle('focus',pane==='exam');
@@ -828,7 +843,7 @@ function route(){const prev=R;R=parse();
     else if(pane==='stats')renderStats()}
   const hit=R.j&&document.getElementById('pt-'+R.j);
   if(hit){setFold(hit,false);hit.classList.add('hit');hit.scrollIntoView({block:'start'})}
-  else if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x||prev.t!==R.t)window.scrollTo(0,0)}
+  else if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x||prev.t!==R.t){window.scrollTo(0,0);if(R.v==='subj'&&R.m==='drill')toCard()}}
 const MODES=[['top','授業回'],['topic','テーマ別まとめ'],['drill','演習問題'],['past','過去問'],['stats','成績']];
 const MNAME=Object.assign(Object.fromEntries(MODES),{cards:'暗記カード',top:''});
 function renderCrumb(){let h='';
@@ -847,7 +862,7 @@ function renderHome(){const all=SUBJ.map(s=>subjStats(s.k));const td=day.d===tod
     return `<article class="sc" style="--c:${s.c};--c2:${s.c2}"><a class="sc-n" href="#/${s.k}">${esc(s.n)}</a>
       <span class="ring" style="--p:${p}"><b>${p}<small>%</small></b><span>習得</span></span>
       <span class="sc-meta">${ls.length?`<span>${esc(ls[0].key)}${ls.length>1?'〜'+esc(ls[ls.length-1].key):''}の授業</span>`:''}${x.due?`<span><b>${x.due}</b>復習待ち</span>`:''}</span>
-      <span class="sc-go"><a class="main" href="#/${s.k}">授業回<small>${ls.length}回</small></a>${tn?`<a href="${subjHash(s.k,'topic')}">テーマ別まとめ<small>${tn}</small></a>`:''}<a href="${subjHash(s.k,'drill')}">演習<small>${x.d}問</small></a>${x.y?`<a href="${subjHash(s.k,'past')}">過去問<small>${x.y}年分</small></a>`:''}</span></article>`}).join('');
+      <span class="sc-go"><a class="main" href="#/${s.k}">授業回<small>${ls.length}回</small></a>${tn?`<a href="${subjHash(s.k,'topic')}">テーマ別まとめ<small>${tn}</small></a>`:''}${bank().some(q=>q.s===s.k&&isQ(q))?`<a href="${subjHash(s.k,'drill')}" data-act="dquick" data-s="${s.k}">サクサク<small>${bank().filter(q=>q.s===s.k&&isQ(q)).length}問</small></a>`:''}<a href="${subjHash(s.k,'drill')}">演習<small>${x.d}問</small></a>${x.y?`<a href="${subjHash(s.k,'past')}">過去問<small>${x.y}年分</small></a>`:''}</span></article>`}).join('');
   const todo=SUBJ.map((s,i)=>[s,all[i].due]).filter(x=>x[1]);
   const r=run&&!run.fin&&exById(run.ex);
   const lp=lastPage();
@@ -865,10 +880,11 @@ const topicsOf=k=>(QB.top[k]||[]);
 function lastPage(){try{const o=JSON.parse(localStorage.getItem(LS+'.last')||'null');return o&&SN[o.s]&&/^#\//.test(o.h)?o:null}catch(e){return null}}
 function setLast(h,l){try{localStorage.setItem(LS+'.last',JSON.stringify({s:curS,h,l}))}catch(e){}}
 function renderTopPane(){const x=subjStats(curS),ls=lecturesOf(curS),tp=topicsOf(curS);
-  $('#p-top').innerHTML=resumeHTML()+`<section class="sect"><h2>授業回ごとに進める</h2><p class="sub">「読む」で要点をつかんでから、演習と過去問で確かめます。</p>
+  const qn=bank().filter(q=>q.s===curS&&isQ(q)),qm=qn.filter(mast).length;
+  $('#p-top').innerHTML=resumeHTML()+(qn.length?`<div class="resume"><p><b>サクサク一問一答</b>　短い問題 ${qn.length}問（習得 ${qm}）。1タップで答え合わせ、正解なら自動で次へ進みます。</p>${quickA('','btn pri','始める')}</div>`:'')+`<section class="sect"><h2>授業回ごとに進める</h2><p class="sub">「読む」で要点をつかんでから、演習と過去問で確かめます。</p>
     ${ls.length?`<div class="lrows">${ls.map(y=>{const o=lecOrig(y),p=lecPast(curS,y),a=o.concat(p),m=a.filter(mast).length,h=subjHash(curS,'lec',y.key),n=(y.opt.pts||[]).length;
       return `<article class="lrow"><div><h3><span>${esc(y.key)}</span>${esc(y.title||'')}</h3><div class="lm"><span>習得 ${m}/${a.length}</span><i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></div></div>
-        <div class="go"><a class="btn pri" href="${h}">読む<small>${n}項目</small></a><a class="btn" href="${h}/2">演習<small>${o.length}問</small></a>${p.length?`<a class="btn" href="${h}/3">過去問<small>${p.length}問</small></a>`:''}</div></article>`}).join('')}</div>`:'<p class="sub">授業回はまだ登録されていません。</p>'}</section>
+        <div class="go"><a class="btn pri" href="${h}">読む<small>${n}項目</small></a>${o.some(isQ)?quickA(y.key,'btn',`サクサク<small>${o.filter(isQ).length}問</small>`):''}<a class="btn" href="${h}/2">演習<small>${o.length}問</small></a>${p.length?`<a class="btn" href="${h}/3">過去問<small>${p.length}問</small></a>`:''}</div></article>`}).join('')}</div>`:'<p class="sub">授業回はまだ登録されていません。</p>'}</section>
   ${tp.length?`<section class="sect"><h2>テーマ別まとめ</h2><p class="sub">授業回をまたいで、同じ種類の知識を1ページにまとめています。</p>${topicGrid(tp)}</section>`:''}
   <section class="sect"><h2>まとめて復習</h2><div class="acts" style="margin-top:10px">${x.due?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="drillrv" data-s="${curS}">復習待ち ${x.due}問を解く</a>`:''}<a class="btn" href="${subjHash(curS,'drill')}" data-act="drillall">全範囲から演習</a><a class="btn" href="${subjHash(curS,'cards')}">暗記カード</a></div></section>`}
 const topicGrid=tp=>`<div class="tgrid">${tp.map(t=>`<a href="${subjHash(curS,'topic',t.key)}"><b>${esc(t.title)}</b><span>${esc(t.lead||'')}</span></a>`).join('')}</div>`;
@@ -931,7 +947,7 @@ function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
   const x=ls[i],o=x.opt,orig=lecOrig(x),past=lecPast(curS,x),pts=o.pts||[];
   const nav=ls.map((y,j)=>{const a=lecOrig(y).concat(lecPast(curS,y)),m=a.filter(mast).length;
     return `<a href="${subjHash(curS,'lec',y.key)}"${j===i?' aria-current="page"':''}><span class="lt">${esc(y.key)}　${esc(y.title)}</span><span class="lm">${m}/${a.length}<i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></span></a>`}).join('');
-  const om=orig.filter(mast).length,odue=orig.filter(weak).length,ofresh=orig.filter(q=>!st(q)).length,us=unitsOf(orig);
+  const om=orig.filter(mast).length,odue=orig.filter(weak).length,ofresh=orig.filter(q=>!st(q)).length,oq=orig.filter(isQ).length,us=unitsOf(orig);
   const pm=past.filter(mast).length,exN=past.filter(q=>q.ex).length,kN=past.length-exN,yrs=[...new Set(past.filter(q=>q.ex).flatMap(q=>q.years||[q.year]))].sort(),hot=past.filter(q=>q.years&&q.years.length>=3).length;
   const lexId=curS+'~l~'+x.key,la=att[lexId]||[],last=la[la.length-1],lw=last?last.wrong.filter(id=>EXQ[id]||past.some(q=>q.id===id)):[];
   const base=subjHash(curS,'lec',x.key),T=R.t||1,step=(n,h,c)=>`<a href="${base}${n>1?'/'+n:''}"${T===n?' aria-current="page"':''}><b>${n}</b><span>${h}</span><small>${c}</small></a>`;
@@ -946,7 +962,7 @@ function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
       ${orig.length?`<div class="lstat"><span><b>${orig.length}</b>問</span><span>習得 <b>${om}</b>/${orig.length}</span><span>正答率 <b>${rate(orig)}</b></span>${ofresh?`<span>未着手 <b>${ofresh}</b>問</span>`:''}</div>
       <div class="pbar"><i style="width:${pctOf(om,orig.length)}%"></i></div>
       ${us.length>1?`<div class="uchips">${us.map(u=>{const uq=orig.filter(q=>q.u===u);return `<a class="chip" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(x.key)}" data-u="${esc(u)}">${esc(unitLabel(u))} <small>${uq.filter(mast).length}/${uq.length}</small></a>`}).join('')}</div>`:''}
-      <div class="acts"><a class="btn pri" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-orig="1">この回の演習を始める</a>${odue?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${odue}問</a>`:''}</div>`:'<p class="sub">この回の演習問題はまだありません。</p>'}</section>`:''}
+      <div class="acts">${oq?quickA(x.key,'btn pri',`サクサク（短い問題）${oq}問`):''}${orig.length>oq?`<a class="btn${oq?'':' pri'}" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-orig="1" data-kind="n">五択・計算 ${orig.length-oq}問</a>`:''}${odue?`<a class="btn ng" href="${subjHash(curS,'drill')}" data-act="dlec" data-l="${esc(x.key)}" data-rv="1">復習待ち ${odue}問</a>`:''}</div>`:'<p class="sub">この回の演習問題はまだありません。</p>'}</section>`:''}
     ${T===3?`<section class="lsec" id="lp3"><h3>過去問<small>この回の範囲から出た問題</small></h3>
       ${past.length?`<div class="lstat">${exN?`<span>定期試験 <b>${exN}</b>問<em>${yrs.join('・')}年度</em></span>`:''}${kN?`<span>${exN?'その他（国試など）':'過去問・国試'} <b>${kN}</b>問</span>`:''}${hot?`<span class="hot">3年以上出題 <b>${hot}</b>問</span>`:''}<span>習得 <b>${pm}</b>/${past.length}</span></div>
       <div class="pbar"><i style="width:${pctOf(pm,past.length)}%"></i></div>
@@ -1035,21 +1051,46 @@ const GRAPH={
         <p>ΔG° を <strong>5.7 kJ/mol</strong> 負にすると Kd が1/10になり、曲線が1桁左へずれる（同じ占有率に必要な濃度が1/10）。</p>`};
     el.addEventListener('input',draw);
     el.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=el.querySelector('[data-k=g]');i.value=Math.max(-60,Math.min(-15,+i.value+(+b.dataset.d)));draw()});
-    draw()}};
+    draw()},
+  cl(el){el.innerHTML=`<p class="gh">肝血流 Qh、非結合形分率 fb、肝固有クリアランス CLint を動かして、CLh が「血流」と「代謝能力」のどちらで決まるかを見てみよう。</p>
+      <div class="gctl">${slider('Q','Qh（L/min）',0.5,2,0.1,1.5)}${slider('f','fb',0.01,1,0.01,0.1)}${slider('C','log CLint',-1,2,0.05,0.7)}</div>
+      <div class="gplots one"><figure><figcaption>肝クリアランス CLh と fb·CLint</figcaption><div class="g1"></div></figure></div><div class="gread" aria-live="polite"></div>`;
+    const draw=()=>{const v=gVals(el),Q=v.Q,L=Math.pow(10,v.C),a=v.f*L,cl=Q*a/(Q+a),E=a/(Q+a);
+      el.querySelectorAll('output').forEach(o=>{const k=o.previousElementSibling.dataset.k;o.textContent=k==='C'?fx(L,2)+' L/min':fx(v[k],k==='f'?2:1)});
+      const X=rng(-3,2,200);
+      el.querySelector('.g1').innerHTML=svgPlot({label:'CLh 対 fb·CLint のグラフ',x0:-3,x1:2,y0:0,y1:2.4,xl:'fb·CLint（L/min、対数）',yl:'CLh（L/min）',
+        xt:[[-2,'0.01'],[-1,'0.1'],[0,'1'],[1,'10']],yt:[[1,'1'],[2,'2']],
+        lines:[{p:X.map(x=>[x,Math.pow(10,x)]).filter(p=>p[1]<2.1),c:'ref'},{p:[[-3,Q],[2,Q]],c:'guide'},{p:X.map(x=>{const b=Math.pow(10,x);return[x,Q*b/(Q+b)]})}],
+        dots:[[Math.log10(a),cl]],texts:[[2,Q,'上限 Qh',-2,-6,'','end'],[Math.log10(a),cl,'CLh '+fx(cl,2),-8,-8,'hl','end']]});
+      el.querySelector('.gread').innerHTML=`<p>fb·CLint ＝ ${fx(a,3)} L/min → <strong>CLh ${fx(cl,2)} L/min、Eh ${fx(E,2)}、Fh ${fx(1-E,2)}</strong>。${E>0.7?'<strong>血流律速</strong>：CLh は Qh に近い。CLint や fb を変えてもあまり動かず、Qh を変えると動く。':E<0.3?'<strong>代謝律速</strong>：CLh は fb·CLint に近い（灰色の点線）。Qh を変えてもほとんど動かない。':'<strong>中間</strong>：血流と代謝能力の両方が効く。'}</p>`};
+    el.addEventListener('input',draw);draw()}};
 function mountGraphs(root){root.querySelectorAll('.gw[data-g]').forEach(el=>{const f=GRAPH[el.dataset.g];if(f&&!el.dataset.on){el.dataset.on='1';f(el)}})}
 
 /* ---------- drill ---------- */
-let dr={lec:'',unit:'',past:false,review:false},cur=null,order=[],sel=new Set(),done=false,numVal='',lastOk=false,popId=null;
-const pool=()=>bank().filter(q=>q.s===curS&&(!dr.lec||lecOf(q)===dr.lec)&&(!dr.unit||q.u===dr.unit)&&(!dr.past||isPast(q))&&(!dr.orig||!isPast(q)));
-const pickNext=excl=>{let p=pool();if(dr.review)p=p.filter(weak);return pickFrom(p,excl)};
+/* dr.kind：''＝すべて、'q'＝短い問題だけ（サクサク）、'n'＝短い問題以外 */
+const mkDr=o=>Object.assign({lec:'',unit:'',past:false,review:false,orig:false,kind:''},o||{});
+const isQ=q=>!!q.qk,kindOk=(q,k)=>!k||(k==='q')===isQ(q);
+let dr=mkDr(),ses={n:0,k:0,c:0},autoT=0,autoOn=true;try{autoOn=localStorage.getItem(LS+'.auto')!=='0'}catch(e){}
+const newSes=()=>{ses={n:0,k:0,c:0}};
+function stopAuto(){clearTimeout(autoT);autoT=0;const n=$('#next');if(n)n.classList.remove('auto')}
+const quickA=(l,cls,txt)=>`<a class="${cls}" href="${subjHash(curS,'drill')}" data-act="dquick" data-l="${esc(l||'')}">${txt}</a>`;
+let cur=null,order=[],sel=new Set(),done=false,numVal='',lastOk=false,popId=null;
+const pool=()=>bank().filter(q=>q.s===curS&&(!dr.lec||lecOf(q)===dr.lec)&&(!dr.unit||q.u===dr.unit)&&(!dr.past||isPast(q))&&(!dr.orig||!isPast(q))&&kindOk(q,dr.kind));
+/* 直前の数問は出さない（間違えた問題がすぐ戻ってこないように） */
+let recent=[];
+const pickNext=excl=>{let p=pool();if(dr.review)p=p.filter(weak);const r=recent.slice(-Math.min(5,Math.floor(p.length/2))),f=p.length>2?p.filter(q=>!r.includes(q.id)):p;return pickFrom(f.length?f:p,excl)};
+/* サクサクのとき、狭い画面では問題カードを画面の上にそろえる */
+function toCard(){if(dr.kind!=='q'||!cur||window.innerWidth>860)return;const y=$('#qcard').getBoundingClientRect().top+window.scrollY-($('header.bar').offsetHeight+8);window.scrollTo(0,Math.max(0,y))}
 function renderDrillFilters(){const subjAll=bank().filter(q=>q.s===curS),ls=lecturesOf(curS);if(dr.lec&&!ls.some(x=>x.key===dr.lec))dr.lec='';
   const lsel=$('#dLec');lsel.hidden=ls.length<2&&!dr.lec;lsel.innerHTML=`<option value="">すべての授業回</option>`+ls.map(x=>`<option value="${esc(x.key)}"${x.key===dr.lec?' selected':''}>${esc(x.key+(x.title?' '+x.title:''))}（${x.qs.length}）</option>`).join('');
   const all=subjAll.filter(q=>!dr.lec||lecOf(q)===dr.lec),us=unitsOf(all);if(dr.unit&&!us.includes(dr.unit))dr.unit='';
   const u=$('#dUnit');u.hidden=us.length<2;u.innerHTML=`<option value="">すべての単元（${all.length}）</option>`+us.map(x=>`<option value="${esc(x)}"${x===dr.unit?' selected':''}>${esc(unitLabel(x))}（${all.filter(q=>q.u===x).length}）</option>`).join('');
-  const base=all.filter(q=>!dr.unit||q.u===dr.unit);
+  const base=all.filter(q=>!dr.unit||q.u===dr.unit),nq=base.filter(isQ).length;
+  const kd=$('#dKind');kd.hidden=!subjAll.some(isQ);kd.innerHTML=[['','すべての形式',base.length],['q','サクサク（短い問題）',nq],['n','五択・計算',base.length-nq]].map(([v,l,n])=>`<option value="${v}"${v===dr.kind?' selected':''}>${l}（${n}）</option>`).join('');
+  $('#dAuto').hidden=dr.kind!=='q';$('#dAuto').setAttribute('aria-pressed',autoOn);
   $('#dPast').setAttribute('aria-pressed',dr.past);$('#dPastN').textContent=base.filter(isPast).length;$('#dPast').hidden=!base.some(isPast)&&!dr.past;
   $('#dRv').setAttribute('aria-pressed',dr.review);$('#dRvN').textContent=pool().filter(weak).length}
-function showQ(q){cur=q;sel=new Set();done=false;numVal='';order=q&&!isNum(q)?shuffle(q.ch.map((_,i)=>i)):[];renderQ();renderSheet()}
+function showQ(q){stopAuto();cur=q;sel=new Set();done=false;numVal='';order=q&&!isNum(q)?shuffle(q.ch.map((_,i)=>i)):[];if(q){recent.push(q.id);recent=recent.slice(-5)}renderQ();renderSheet();toCard()}
 function renderQ(){const el=$('#qcard');
   if(!cur){el.innerHTML=`<div class="empty"><h2>${dr.review?'復習待ちの問題はありません':'この条件の問題はまだありません'}</h2><p class="sub">${dr.review?'よく覚えています。「復習待ちだけ」を外すと、ほかの問題も解けます。':'絞り込みを外すか、「問題を足す」から追加してください。'}</p></div>`;return}
   const s=SN[cur.s],p=st(cur),ans=ansOf(cur),multi=!isNum(cur)&&ans.length>1;
@@ -1063,11 +1104,13 @@ function renderQ(){const el=$('#qcard');
     <div class="exp"><h3>解説</h3><p>${esc(cur.x||'解説は登録されていません。')}</p><div class="ai" hidden></div></div>
     <div class="acts"><button class="btn pri" data-act="next" id="next">次の問題<kbd>Enter</kbd></button>${pointLink(cur)}${sampleFn?'<button class="btn" data-act="ask">AIにくわしく聞く</button>':''}</div>`}
   else{const need=isNum(cur)||multi;foot=`<div class="acts">${need?`<button class="btn pri" data-act="submit" id="submit" ${multi&&sel.size!==ans.length?'disabled':''}>解答する<kbd>Enter</kbd></button>`:''}<button class="btn" data-act="next">スキップ</button></div>`}
-  el.innerHTML=head+body+foot}
+  const bar=dr.kind==='q'?`<p class="ses"><span>今回 <b>${ses.n}</b>問</span><span>正解 <b>${ses.k}</b>問</span>${ses.c>1?`<span class="hot"><b>${ses.c}</b>問連続</span>`:''}</p>`:'';
+  el.innerHTML=bar+head+body+foot}
 function submit(){if(!cur||done)return;let ok;
   if(isNum(cur)){const v=($('#numIn')||{}).value||'';if(!v.trim())return;numVal=v;ok=numOk(cur,v)}
   else{const ans=ansOf(cur);ok=sel.size===ans.length&&ans.every(i=>sel.has(i))}
-  done=true;lastOk=ok;record(cur,ok);popId=ok?cur.id:null;renderQ();renderSheet();renderDrillFilters();renderSubjHead();const n=$('#next');if(n)n.focus({preventScroll:true})}
+  done=true;lastOk=ok;record(cur,ok);popId=ok?cur.id:null;ses.n++;ok?(ses.k++,ses.c++):ses.c=0;renderQ();renderSheet();renderDrillFilters();renderSubjHead();const n=$('#next');if(n)n.focus({preventScroll:true});
+  if(ok&&dr.kind==='q'&&autoOn){if(n)n.classList.add('auto');autoT=setTimeout(()=>{autoT=0;if(done&&R.v==='subj'&&R.m==='drill')ACT.next()},1600)}}
 function choose(ci){if(!cur||done||isNum(cur))return;const ans=ansOf(cur);
   if(ans.length===1){sel=new Set([ci]);submit();return}
   sel.has(ci)?sel.delete(ci):sel.add(ci);renderQ()}
@@ -1078,7 +1121,7 @@ function mixHTML(list){const n={ok:0,learn:0,weak:0,new:0};list.forEach(q=>n[stO
   return `<div class="mbar" role="img" aria-label="${Object.keys(n).map(k=>STL[k]+' '+n[k]+'問').join('、')}">${Object.keys(n).map(k=>n[k]?`<i class="${k}" style="width:${n[k]/t*100}%"></i>`:'').join('')}</div><ul class="legend">${Object.keys(n).map(k=>`<li><span class="dot ${k}"></span>${STL[k]}<b>${n[k]}</b></li>`).join('')}</ul>`}
 function qrow(q,i,curId){const k=stOf(q),c=curId===q.id;
   return `<li><button class="qi${c?' cur':''}" data-act="pk" data-id="${esc(q.id)}"${c?' aria-current="true"':''}><span class="qn">${i+1}</span><span class="dot ${k}" title="${STL[k]}"></span><span class="qt">${esc(q.q)}</span><span class="vh">（${STL[k]}）</span></button></li>`}
-function renderSheet(){const p=pool();$('#sheetTitle').textContent=(dr.lec?dr.lec+'・':'')+(dr.unit?unitLabel(dr.unit):dr.lec?'全単元':'すべての単元')+(dr.past?'（過去問・国試）':'');$('#sheetCount').textContent=p.filter(mast).length+' / '+p.length+' 習得';
+function renderSheet(){const p=pool();$('#sheetTitle').textContent=(dr.lec?dr.lec+'・':'')+(dr.unit?unitLabel(dr.unit):dr.lec?'全単元':'すべての単元')+(dr.past?'（過去問・国試）':'')+(dr.kind==='q'?'（サクサク）':'');$('#sheetCount').textContent=p.filter(mast).length+' / '+p.length+' 習得';
   $('#mix').innerHTML=mixHTML(p);const sh=$('#sheet');sh.innerHTML=p.map((q,i)=>qrow(q,i,cur&&cur.id)).join('');
   const c=sh.querySelector('.cur');if(c){const li=c.parentElement;if(li.offsetTop<sh.scrollTop||li.offsetTop+li.offsetHeight>sh.scrollTop+sh.clientHeight)sh.scrollTop=li.offsetTop-sh.clientHeight/3}}async function askAI(q,box,btn){box.hidden=false;box.textContent='考えています…';btn.disabled=true;
   const prompt=`あなたは薬学部の講師です。次の問題を薬学部2年生向けに日本語で解説してください。正答の根拠、${isNum(q)?'計算の手順':'各誤答選択肢が誤りである理由'}、あわせて覚えるべきポイントを、見出しを使わず短い段落と「・」の箇条書きで400字程度にまとめてください。Markdown記号は使わないでください。\n\n科目：${SN[q.s].n}\n問題：${q.q}\n${isNum(q)?'':'選択肢：\n'+q.ch.map((c,i)=>(i+1)+'. '+c).join('\n')+'\n'}正答：${ansText(q)}\n参考解説：${q.x||'なし'}`;
@@ -1243,12 +1286,13 @@ const ACT={
   ask:b=>{if(cur)askAI(cur,$('#qcard .ai'),b)},
   pk:b=>{const q=bank().find(x=>x.id===b.dataset.id)||EXQ[b.dataset.id];if(!q)return;if(q.ex){startRun(q.ex,'learn',[q.id]);return}popId=null;if(R.m!=='drill'){cur=q;location.hash=subjHash(curS,'drill');return}showQ(q);$('#qcard').scrollIntoView({block:'nearest',behavior:'smooth'})},
   go:b=>ACT.pk(b),
-  drillrv:(b,e)=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr={lec:'',unit:'',past:false,review:true};cur=null},
+  drillrv:(b,e)=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr=mkDr({review:true});cur=null},
+  dquick:b=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr=mkDr({lec:b.dataset.l||'',kind:'q'});cur=null;newSes()},
   hideb:b=>{hideB=!hideB;b.setAttribute('aria-pressed',hideB);const s=b.closest('.lsec');s.classList.toggle('hideb',hideB);s.querySelectorAll('b.show').forEach(x=>x.classList.remove('show'));$$('.pane:not([hidden]) #hideMsg').forEach(m=>{m.textContent=hideB?'隠れた語をタップすると見えます。':'押すと、色のついた重要語が隠れます。'})},
-  drillall:()=>{dr={lec:'',unit:'',past:false,review:false};cur=null},
-  drillpast:()=>{dr={lec:'',unit:'',past:true,review:false};cur=null},
-  dunit:b=>{dr={lec:b.dataset.l||'',unit:b.dataset.u||'',past:false,review:false};cur=null},
-  dlec:b=>{dr={lec:b.dataset.l,unit:'',past:false,review:b.dataset.rv==='1',orig:b.dataset.orig==='1'};cur=null},
+  drillall:()=>{dr=mkDr();cur=null},
+  drillpast:()=>{dr=mkDr({past:true});cur=null},
+  dunit:b=>{dr=mkDr({lec:b.dataset.l,unit:b.dataset.u});cur=null},
+  dlec:b=>{dr=mkDr({lec:b.dataset.l,review:b.dataset.rv==='1',orig:b.dataset.orig==='1',kind:b.dataset.kind||''});cur=null},
   jump:(b,e)=>{e.preventDefault();const t=document.getElementById(b.dataset.to);if(t&&t.matches('article'))setFold(t,false);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
   start:b=>{let ids=null;const ex=b.dataset.ex;exById(ex);
     if(b.dataset.ids==='wrong'&&run&&run.res)ids=run.ids.filter(id=>!run.res[id]);
@@ -1264,6 +1308,8 @@ const ACT={
 document.addEventListener('click',e=>{const w=hideB&&e.target.closest('.hideb .pts b');if(w){w.classList.toggle('show');return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
 $('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dUnit').addEventListener('change',e=>{dr.unit=e.target.value;popId=null;renderDrillFilters();showQ(pickNext())});
+$('#dKind').addEventListener('change',e=>{dr.kind=e.target.value;popId=null;newSes();renderDrillFilters();showQ(pickNext())});
+$('#dAuto').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem(LS+'.auto',autoOn?'1':'0')}catch(e){}if(!autoOn)stopAuto();$('#dAuto').setAttribute('aria-pressed',autoOn)};
 $('#dPast').onclick=()=>{dr.past=!dr.past;dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())};
 $('#dRv').onclick=()=>{dr.review=!dr.review;popId=null;renderDrillFilters();showQ(pickNext())};
 $('#p-exam').addEventListener('input',e=>{if(e.target.id==='wIn'&&run&&!run.fin){const q=xq();if(!q)return;run.txt=run.txt||{};run.txt[q.id]=e.target.value;saveLocal()}});
