@@ -10,7 +10,7 @@
 /* 明るく、目が疲れにくい配色：地はうすい緑みの紙色、文字は墨色（真っ白・真っ黒は使わない）。
    青（--key）は「重要語」だけに使う。ボタンや科目の色には青を使わないこと。
    科目の色：--c＝濃い色（文字・ボタン）、--c2＝うすい色（面） */
-:root{color-scheme:light;--bg:#eef2ea;--card:#fbfcf8;--panel:#e5ebe0;--ink:#2c3539;--mute:#59656a;--line:#d2dacd;--key:#1550c0;--keybg:#c3d3f3;--okc:#23734a;--okbg:#dcefe0;--red:#b93345;--redbg:#f8e0e0;--warn:#7a5a08;--warnbg:#f7edcb;--c:#3d5a5c;--c2:#d6e4e0;--head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif}
+:root{color-scheme:light;--bg:#d3dacd;--card:#e9ede2;--panel:#cbd4c5;--ink:#293236;--mute:#48545a;--line:#b6c1b0;--key:#0f46ad;--keybg:#a9bee6;--okc:#1a5c3b;--okbg:#c3ddca;--red:#9c2638;--redbg:#ebcccb;--warn:#644a05;--warnbg:#e6d9ae;--c:#38525a;--c2:#bccfca;--head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -359,17 +359,29 @@ code{font-size:.92em;background:var(--panel);border-radius:5px;padding:1px 5px;o
 .toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
 .toc .tg{display:inline-flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-weight:700;color:var(--c)}
 .tg small{font-weight:400;font-size:13px;color:var(--mute)}
-.theme{margin-top:34px;scroll-margin-top:130px}
-.theme>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:20px;font-weight:900;margin:0 0 6px;color:var(--c)}
-.theme>h3 small{font-size:14px;font-weight:400;color:var(--mute)}
+/* テーマの見出し：題名を押すと開閉。横に暗記シートとそのテーマの問題 */
+.theme{margin-top:14px;scroll-margin-top:130px;border:1.5px solid var(--line);border-radius:18px}
+.thh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 10px 8px 16px;background:var(--c2);border-radius:16px}
+.thh h3{flex:1 1 220px;margin:0;font-size:19px;font-weight:900;color:var(--c)}
+.thh small{font-weight:400;font-size:13px}
+.thf{all:unset;box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.thf:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.thf::before{content:"";flex:none;width:9px;height:9px;margin:0 2px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+.thf[aria-expanded=true]::before{transform:rotate(45deg)}
+.thf:hover span{text-decoration:underline;text-underline-offset:4px}
+.thgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.thgo .chip{border-radius:14px;font-weight:700}
+.thb{padding:4px 18px 8px}
+.thb>.pts article:first-child{border-top:0}
+.exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.exrow b{flex:1 1 200px}
+.pth{min-height:48px;display:flex;align-items:center;gap:10px}
+.pth span{flex:none;min-width:28px;height:28px;border-radius:99px;display:grid;place-items:center;background:var(--c2);color:var(--c);font-size:14px}
 .pts article{scroll-margin-top:130px;border-top:1px solid var(--line)}
 .pts article.hit{background:var(--warnbg);box-shadow:0 0 0 8px var(--warnbg);border-radius:4px}
+.theme.hit{outline:3px solid var(--c);outline-offset:2px}
+.ptb.solo{padding:10px 0 12px}
 .pts h4{margin:0;font-size:17px}
-.ptf{all:unset;box-sizing:border-box;width:100%;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer}
-.ptf span{flex:none;min-width:28px;height:28px;border-radius:99px;display:grid;place-items:center;background:var(--c2);color:var(--c);font-size:14px}
-.ptf:hover{color:var(--c)}.ptf:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.ptf::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.ptf[aria-expanded=true]::after{transform:rotate(-135deg)}
 .ptb{padding:0 0 18px 38px}
 .pts ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
 .pts li{line-height:1.85}
@@ -384,7 +396,7 @@ code{font-size:.92em;background:var(--panel);border-radius:5px;padding:1px 5px;o
 .pts th{background:var(--panel);white-space:nowrap}
 .pts .warn{margin:12px 0 0;padding:10px 16px;background:var(--warnbg);border-radius:14px;font-size:15px}
 .pts .warn strong{color:var(--warn);margin-right:8px}
-.thgo,.lnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.lnext{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .lnext{margin-top:26px}
 .uchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .lstat{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--mute);font-size:15px}
@@ -458,6 +470,8 @@ code{font-size:.92em;background:var(--panel);border-radius:5px;padding:1px 5px;o
   .lsteps b{display:none}.lsteps small{margin:0}
   .lrow{padding:16px}.lrow .go .btn{flex:1 1 auto}
   .ptb{padding-left:0}
+  .thh{padding:6px 10px 10px 12px}.thh h3{flex-basis:100%}.thgo{width:100%}.thh .thgo>*{flex:1 1 auto;padding:8px 8px}.thb{padding:4px 12px 6px}.thh .ic{display:none}.thh .thgo{gap:6px;flex-wrap:nowrap}.thh .thgo>*{padding:8px 4px;font-size:14px;gap:5px;white-space:nowrap}
+  .lsec{padding:14px 10px}
   .pts table{font-size:14px}.pts th,.pts td{padding:6px 8px}
   .few{justify-content:space-around}
   .ubars li{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}
@@ -496,7 +510,6 @@ window.QB={sets:{},exams:{},lec:{},files:[],
     <ol class="flow" id="flow"></ol></div>
     <svg viewBox="0 0 300 150" aria-hidden="true"><g transform="rotate(-7 150 75)"><rect x="26" y="20" width="256" height="116" rx="18" fill="#c3cdbf"/><rect x="20" y="13" width="256" height="116" rx="18" fill="#dfe6da"/><path d="M148 13v116" stroke="#c3cdbf" stroke-width="2" stroke-dasharray="5 5"/>
       <g id="pills"><g transform="translate(34 27)"><rect width="100" height="38" rx="19" fill="#c9532a"/><path d="M50 0h31a19 19 0 0 1 0 38H50z" fill="#f7dccc"/><path d="M16 11h66" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(162 27)"><rect width="100" height="38" rx="19" fill="#3b8a66"/><path d="M50 0h31a19 19 0 0 1 0 38H50z" fill="#cfe8d8"/><path d="M16 11h66" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(34 78)"><rect width="100" height="38" rx="19" fill="#c79a26"/><path d="M50 0h31a19 19 0 0 1 0 38H50z" fill="#f3e3b3"/><path d="M16 11h66" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(162 78)"><rect width="100" height="38" rx="19" fill="#8461b5"/><path d="M50 0h31a19 19 0 0 1 0 38H50z" fill="#e3d8f3"/><path d="M16 11h66" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g></g></g></svg></div>
-    <div id="cont"></div>
     <div class="subjects" id="subjects"></div>
   </div></div>
   <div class="wrap band home2">
@@ -583,10 +596,10 @@ const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SUBJ=[
-  {k:'pha',n:'薬理学2',en:'Pharmacology II',c:'#a3471d',c2:'#f7dccc'},
-  {k:'bio',n:'生物有機化学2',en:'Bioorganic Chemistry II',c:'#256b4c',c2:'#cfe8d8'},
-  {k:'ana',n:'分析物理化学5',en:'Analytical & Physical Chemistry V',c:'#775a0c',c2:'#f3e3b3'},
-  {k:'pk',n:'薬物動態学1',en:'Pharmacokinetics I',c:'#6a4797',c2:'#e3d8f3'}];
+  {k:'pha',n:'薬理学2',en:'Pharmacology II',c:'#853715',c2:'#e8c5b0'},
+  {k:'bio',n:'生物有機化学2',en:'Bioorganic Chemistry II',c:'#1b563b',c2:'#b0d2bd'},
+  {k:'ana',n:'分析物理化学5',en:'Analytical & Physical Chemistry V',c:'#604807',c2:'#e0ce90'},
+  {k:'pk',n:'薬物動態学1',en:'Pharmacokinetics I',c:'#573980',c2:'#cdbfe3'}];
 /* 同じ操作には、どの画面でも同じアイコンを使う */
 const IP={read:'M12 6.5C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14',quick:'M13 3 5 14h6l-1 7 8-11h-6z',drill:'M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3',past:'M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6',theme:'M4 5h7v6H4zM14 5h6v6h-6zM4 14h7v6H4zM14 14h6v6h-6z',stats:'M5 20v-7M12 20V5M19 20v-11'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IP[k]}"/></svg>`;
@@ -696,7 +709,7 @@ function route(){const prev=R;R=parse();
     else if(pane==='cards'){if(!fq||fq.s!==curS)showCard(pickCard());else renderCard()}
     else if(pane==='stats')renderStats()}
   const hit=R.j&&document.getElementById('pt-'+R.j);
-  if(hit){setFold(hit,false);hit.classList.add('hit');hit.scrollIntoView({block:'start'})}
+  if(hit){openTo(hit);hit.classList.add('hit');hit.scrollIntoView({block:'start'})}
   else if(prev.v!==R.v||prev.s!==R.s||prev.m!==R.m||prev.x!==R.x||prev.t!==R.t){window.scrollTo(0,0);if(R.v==='subj'&&R.m==='drill')toCard()}}
 const MODES=[['top','授業回','read'],['topic','テーマ別','theme'],['drill','演習','drill'],['past','過去問','past'],['stats','成績','stats']];
 const MNAME=Object.assign(Object.fromEntries(MODES),{cards:'暗記カード',top:''});
@@ -719,9 +732,6 @@ function renderHome(){const all=SUBJ.map(s=>subjStats(s.k));const td=day.d===tod
       <span class="sc-go"><a href="#/${s.k}">${ic('read')}授業を読む<small>${ls.length}回分</small></a>${qn?`<a href="${subjHash(s.k,'drill')}" data-act="dquick" data-s="${s.k}">${ic('quick')}サクサク<small>短い${qn}問</small></a>`:''}${x.y?`<a href="${subjHash(s.k,'past')}">${ic('past')}過去問<small>${x.y}年分</small></a>`:`<a href="${subjHash(s.k,'drill')}" data-act="dfive" data-s="${s.k}">${ic('drill')}演習<small>${x.d-qn}問</small></a>`}</span></article>`}).join('');
   $('#flow').innerHTML=`<li>${ic('read')}要点を読む</li><li>${ic('quick')}サクサク解く</li><li>${ic('past')}過去問を解く</li>`;
   const todo=SUBJ.map((s,i)=>[s,all[i].due]).filter(x=>x[1]);
-  const r=run&&!run.fin&&exById(run.ex);
-  const lp=lastPage();
-  $('#cont').innerHTML=(lp?`<div class="resume" style="--c:${SN[lp.s].c};--c2:${SN[lp.s].c2}"><p>前回読んだページ：<b>${esc(SN[lp.s].n)}　${esc(lp.l)}</b></p><a class="btn pri sm" href="${esc(lp.h)}">続きを読む</a></div>`:'')+(r?`<div class="resume" style="--c:${SN[r.s].c};--c2:${SN[r.s].c2}"><p>解きかけ：<b>${esc(SN[r.s].n)}　${esc(r.title)}</b>（${run.i+1} / ${run.ids.length}）</p><a class="btn pri sm" href="${subjHash(r.s,'past',r.id)}">続きから</a></div>`:'');
   $('#todo').innerHTML=(todo.length?`<ul class="units">${todo.map(([s,n])=>`<li><span><a href="#/${s.k}/drill" data-act="drillrv" data-s="${s.k}">${esc(s.n)}</a></span><span>${n}問</span></li>`).join('')}</ul>`:'<p class="sub" style="margin:0">いま復習待ちの問題はありません。科目を選んで新しい問題に進みましょう。</p>')}
 
 /* ---------- subject head + top ---------- */
@@ -730,13 +740,10 @@ function renderSubjHead(){const s=SN[curS],x=subjStats(curS);setColors($('#v-sub
   $('#sName').textContent=s.n;$('#dCards').href=subjHash(curS,'cards');
   $('#sKpi').innerHTML=[[x.m+' / '+x.tot,'習得'],[x.due+'問','復習待ち'],[rate(x.all),'正答率']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
   const act=R.m==='lec'?'top':R.m==='cards'?'drill':R.m;$('#stabs').innerHTML=MODES.map(([m,l,i])=>`<a href="${subjHash(curS,m)}"${act===m?' aria-current="page"':''}>${ic(i)}${l}</a>`).join('')}
-function resumeHTML(){const r=run&&!run.fin&&exById(run.ex);if(!r||r.s!==curS)return'';return `<div class="resume"><p>解きかけの過去問があります：<b>${esc(r.title)}</b>（${run.mode==='test'?'本番形式':'一問ずつ'}・${run.i+1} / ${run.ids.length}）</p><a class="btn pri sm" href="${subjHash(curS,'past',r.id)}">続きから</a></div>`}
 const topicsOf=k=>(QB.top[k]||[]);
-function lastPage(){try{const o=JSON.parse(localStorage.getItem(LS+'.last')||'null');return o&&SN[o.s]&&/^#\//.test(o.h)?o:null}catch(e){return null}}
-function setLast(h,l){try{localStorage.setItem(LS+'.last',JSON.stringify({s:curS,h,l}))}catch(e){}}
 function renderTopPane(){const x=subjStats(curS),ls=lecturesOf(curS),tp=topicsOf(curS);
   const qn=bank().filter(q=>q.s===curS&&isQ(q)),qm=qn.filter(mast).length;
-  $('#p-top').innerHTML=resumeHTML()+(qn.length?`<div class="resume"><p><b>サクサク一問一答</b>　短い問題 ${qn.length}問（習得 ${qm}）。1タップで答え合わせ、正解なら自動で次へ進みます。</p>${quickA('','btn pri',ic('quick')+'始める')}</div>`:'')+`<section class="sect"><h2>授業回ごとに進める</h2><p class="sub">「読む」で要点をつかんでから、演習と過去問で確かめます。</p>
+  $('#p-top').innerHTML=(qn.length?`<div class="resume"><p><b>サクサク一問一答</b>　短い問題 ${qn.length}問（習得 ${qm}）。1タップで答え合わせ、正解なら自動で次へ進みます。</p>${quickA('','btn pri',ic('quick')+'始める')}</div>`:'')+`<section class="sect"><h2>授業回ごとに進める</h2><p class="sub">「読む」で要点をつかんでから、演習と過去問で確かめます。</p>
     ${ls.length?`<div class="lrows">${ls.map(y=>{const o=lecOrig(y),p=lecPast(curS,y),a=o.concat(p),m=a.filter(mast).length,h=subjHash(curS,'lec',y.key),n=(y.opt.pts||[]).length;
       return `<article class="lrow"><div><h3><span>${esc(y.key)}</span>${esc(y.title||'')}</h3><div class="lm"><span>習得 ${m}/${a.length}</span><i class="pbar"><i style="width:${pctOf(m,a.length)}%"></i></i></div></div>
         <div class="go"><a class="btn pri" href="${h}">${ic('read')}読む<small>${n}項目</small></a>${o.some(isQ)?quickA(y.key,'btn',`${ic('quick')}サクサク<small>${o.filter(isQ).length}問</small>`):''}<a class="btn" href="${h}/2">${ic('drill')}演習<small>${o.length}問</small></a>${p.length?`<a class="btn" href="${h}/3">${ic('past')}過去問<small>${p.length}問</small></a>`:''}</div></article>`}).join('')}</div>`:'<p class="sub">授業回はまだ登録されていません。</p>'}</section>
@@ -745,32 +752,38 @@ function renderTopPane(){const x=subjStats(curS),ls=lecturesOf(curS),tp=topicsOf
 const topicGrid=tp=>`<div class="tgrid">${tp.map(t=>`<a href="${subjHash(curS,'topic',t.key)}"><b>${esc(t.title)}</b><span>${esc(t.lead||'')}</span></a>`).join('')}</div>`;
 
 /* ---------- lectures ---------- */
-let hideB=false;
+/* 暗記シートはテーマごと。オンにしたテーマを、この画面を開いている間だけ覚えておく */
+const hideS=new Set();
 /* 閉じた学習ポイントを覚えておく（科目/回/見出し） */
 let foldS=new Set();try{foldS=new Set(JSON.parse(localStorage.getItem(LS+'.fold')||'[]'))}catch(e){}
 const foldK=h=>curS+'/'+(R.x||'')+'/'+h;
-function setFold(art,shut,save=true){if(!art)return;const b=art.querySelector('.ptf'),k=foldK(b.dataset.h);b.setAttribute('aria-expanded',!shut);art.querySelector('.ptb').hidden=shut;shut?foldS.add(k):foldS.delete(k);if(save)saveFold()}
+function setFold(b,shut,save=true){if(!b)return;const k=foldK(b.dataset.h);b.setAttribute('aria-expanded',!shut);document.getElementById(b.getAttribute('aria-controls')).hidden=shut;shut?foldS.add(k):foldS.delete(k);if(save)saveFold()}
+/* t（テーマか項目）が見えるように、閉じているところを開く */
+function openTo(t){const th=t.closest('.theme');if(th)setFold(th.querySelector('.thf'),false);}
 function saveFold(){try{localStorage.setItem(LS+'.fold',JSON.stringify([...foldS]))}catch(e){}}
 /* 学習ポイントの表示（授業回とテーマ別まとめで共通） */
 const relN=(u,l)=>u?bank().filter(q=>q.s===curS&&q.u===u&&(!l||lecOf(q)===l)).length:0;
-/* 学習ポイントは単元（u）＝テーマごとにまとめ、テーマの最後にその演習へのボタンを1つ置く。
+/* 学習ポイントは単元（u）＝テーマごとにまとめ、見出しの横に暗記シート・サクサク・演習のボタンを置く。開閉もテーマ単位。
    項目の id（pt-N）は lectures.js に書いた順のまま（問題からのリンクで使う） */
-const drillA=(u,l,cls,txt)=>`<a class="${cls}" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(u)}">${txt}</a>`;
-function ptArt(p,j,no){const shut=foldS.has(foldK(p.h));return `<article id="pt-${j+1}"><h4><button class="ptf" data-act="fold" data-h="${esc(p.h)}" aria-expanded="${!shut}" aria-controls="ptb-${j+1}"><span>${no}</span>${esc(p.h)}</button></h4><div class="ptb" id="ptb-${j+1}"${shut?' hidden':''}>${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.g?`<div class="gw" data-g="${esc(p.g)}"></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}</div></article>`}
+const drillA=(u,l,k,txt)=>`<a class="btn sm" href="${subjHash(curS,'drill')}" data-act="dunit" data-l="${esc(l||'')}" data-u="${esc(u)}" data-kind="${k}">${txt}</a>`;
+const drillBtns=(u,l)=>{const a=bank().filter(q=>q.s===curS&&q.u===u&&(!l||lecOf(q)===l)),k=a.filter(isQ).length,n=a.length-k;
+  return (k?drillA(u,l,'q',`${ic('quick')}サクサク<small>${k}問</small>`):'')+(n?drillA(u,l,'n',`${ic('drill')}演習<small>${n}問</small>`):'')};
+const sheetBtn=name=>`<button class="chip" data-act="hideb" data-h="${esc(name)}" aria-pressed="${hideS.has(foldK('§'+name))}">暗記シート</button>`;
+/* solo：テーマ分けのないページ。項目そのものを1つのテーマとして見せるので、見出しはテーマ側に出す */
+function ptArt(p,j,no,solo){return `<article${solo?'':` id="pt-${j+1}"`}>${solo?'':`<h4 class="pth"><span>${no}</span>${esc(p.h)}</h4>`}<div class="ptb${solo?' solo':''}">${(p.b||[]).length?`<ul>${p.b.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}${p.t?`<div class="tw"><table><thead><tr>${p.t[0].map(c=>`<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${p.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.g?`<div class="gw" data-g="${esc(p.g)}"></div>`:''}${p.x?`<p class="warn"><strong>注意</strong>${rich(p.x)}</p>`:''}</div></article>`}
 function ptGroups(pts,l){const g=[],etc={u:'',name:'そのほか',it:[],ex:[]};
   pts.forEach((p,j)=>{if(!p.u){etc.it.push([p,j]);return}let x=g.find(y=>y.u===p.u);if(!x)g.push(x={u:p.u,name:l?unitLabel(p.u):p.u,it:[],n:relN(p.u,l)});x.it.push([p,j])});
   if(l)etc.ex=[...new Set(bank().filter(q=>q.s===curS&&lecOf(q)===l&&q.u&&!isPast(q)).map(q=>q.u))].filter(u=>!g.some(x=>x.u===u)).map(u=>[u,relN(u,l)]);
   if(etc.it.length||etc.ex.length)g.push(etc);
   let no=0;g.forEach(x=>x.it=x.it.map(([p,j])=>[p,j,++no]));return g}
-function ptsHTML(pts,l){const open=window.innerWidth>860,grp=l?pts.some(p=>p.u):pts.every(p=>p.u),gs=grp?ptGroups(pts,l):[];
+function ptsHTML(pts,l){const open=window.innerWidth>860,grp=l?pts.some(p=>p.u):pts.every(p=>p.u),gs=grp?ptGroups(pts,l):pts.map((p,j)=>({name:p.h,u:p.u,it:[[p,j,j+1,true]],solo:j+1}));
   const li=(p,j,no)=>`<li value="${no}"><a href="#pt-${j+1}" data-act="jump" data-to="pt-${j+1}">${esc(p.h)}</a></li>`;
-  const us=[...new Set(pts.map(p=>p.u).filter(Boolean))].map(u=>[u,relN(u,l)]).filter(x=>x[1]);
-  return `<div class="ptbar"><button class="chip rv" data-act="hideb" aria-pressed="${hideB}">暗記シート</button><span class="sub" id="hideMsg">${hideB?'隠れた語をタップすると見えます。':'押すと、青字の重要語が隠れます。'}</span><span class="foldb"><button class="chip" data-act="foldall" data-v="1">すべて閉じる</button><button class="chip" data-act="foldall" data-v="">すべて開く</button></span></div>
-    ${pts.length>3?`<details class="toc"${open?' open':''}><summary>${grp?`テーマ一覧（${gs.length}テーマ・${pts.length}項目）`:`このページの項目（${pts.length}）`}</summary>${grp?`<div class="tocg">${gs.map((x,i)=>`<div><a class="tg" href="#th-${i+1}" data-act="jump" data-to="th-${i+1}">${esc(x.name)}${x.n?`<small>演習 ${x.n}問</small>`:''}</a>${x.it.length?`<ol>${x.it.map(a=>li(...a)).join('')}</ol>`:''}</div>`).join('')}</div>`:`<ol>${pts.map((p,j)=>li(p,j,j+1)).join('')}</ol>`}</details>`:''}
-    ${grp?gs.map((x,i)=>`<section class="theme" id="th-${i+1}" aria-labelledby="thh-${i+1}"><h3 id="thh-${i+1}">${esc(x.name)}${x.it.length?`<small>${x.it.length}項目</small>`:''}</h3>
-      <div class="pts">${x.it.map(a=>ptArt(...a)).join('')}</div>
-      ${x.n?`<div class="thgo">${drillA(x.u,l,'btn',`「${esc(x.name)}」の演習 ${x.n}問を解く →`)}</div>`:''}${(x.ex||[]).length?`<div class="thgo">${x.ex.map(([u,n])=>drillA(u,l,'btn',`「${esc(unitLabel(u))}」の演習 ${n}問を解く →`)).join('')}</div>`:''}</section>`).join('')
-    :`<div class="pts">${pts.map((p,j)=>ptArt(p,j,j+1)).join('')}</div>${us.length?`<div class="thgo">${us.map(([u,n])=>drillA(u,l,'btn',`「${esc(u)}」の演習 ${n}問を解く →`)).join('')}</div>`:''}`}`}
+  return `<div class="ptbar"><span class="sub">「暗記シート」で青字が隠れ、隠れた語はタップで見えます。</span><span class="foldb"><button class="chip" data-act="foldall" data-v="1">すべて閉じる</button><button class="chip" data-act="foldall" data-v="">すべて開く</button></span></div>
+    ${pts.length>3?`<details class="toc"${open?' open':''}><summary>${grp?`テーマ一覧（${gs.length}テーマ・${pts.length}項目）`:`このページの項目（${pts.length}）`}</summary>${grp?`<div class="tocg">${gs.map((x,i)=>`<div><a class="tg" href="#th-${i+1}" data-act="jump" data-to="th-${i+1}">${esc(x.name)}${x.n?`<small>問題 ${x.n}問</small>`:''}</a>${x.it.length?`<ol>${x.it.map(a=>li(...a)).join('')}</ol>`:''}</div>`).join('')}</div>`:`<ol>${pts.map((p,j)=>li(p,j,j+1)).join('')}</ol>`}</details>`:''}
+    ${gs.map((x,i)=>{const k='§'+x.name,shut=foldS.has(foldK(k));return `<section class="theme${hideS.has(foldK(k))?' hideb':''}" id="${x.solo?'pt-'+x.solo:'th-'+(i+1)}"><div class="thh"><h3><button class="thf" data-act="fold" data-h="${esc(k)}" aria-expanded="${!shut}" aria-controls="thb-${i+1}"><span>${esc(x.name)}</span>${x.it.length&&!x.solo?`<small>${x.it.length}項目</small>`:''}</button></h3>
+      <div class="thgo">${x.it.length?sheetBtn(x.name):''}${x.u?drillBtns(x.u,l):''}</div></div>
+      <div class="thb" id="thb-${i+1}"${shut?' hidden':''}>${x.it.length?`<div class="pts">${x.it.map(a=>ptArt(...a)).join('')}</div>`:''}${(x.ex||[]).map(([u])=>exRow(unitLabel(u),u,l)).join('')}</div></section>`}).join('')}`}
+const exRow=(name,u,l)=>`<div class="exrow"><b>${esc(name)}</b><div class="thgo">${drillBtns(u,l)}</div></div>`;
 /* 問題に対応する学習ポイントを探す：同じ単元の項目にしぼり、正答と解説に出る語の重なりで選ぶ */
 const ptText=p=>[p.h].concat(p.b||[],(p.t||[]).flat(),p.x||'').join(' ').replace(/\*\*/g,'');
 const wordsOf=s=>[...new Set(String(s||'').match(/[ァ-ヴー]{3,}|[A-Za-z][A-Za-z0-9₀-₉⁺⁻'′/+-]+|[一-龠]{2,}|\d+(?:\.\d+)?/g)||[])];
@@ -789,11 +802,10 @@ function renderTopic(){const el=$('#p-topic'),tp=topicsOf(curS);
   if(!tp.length){el.innerHTML='<div class="empty"><h2>テーマ別まとめはまだありません</h2></div>';return}
   const t=tp.find(x=>x.key===R.x);
   if(!t){el.innerHTML=`<section class="sect"><h2>テーマ別まとめ</h2><p class="sub">授業回をまたいで、同じ種類の知識を1ページにまとめています。</p>${topicGrid(tp)}</section>`;return}
-  setLast(subjHash(curS,'topic',t.key),t.title);
   const us=(t.pu||[]).map(u=>[u,uniqLatest(EXAMS[curS]||[]).filter(q=>q.u===u).length]).filter(x=>x[1]);
   el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="テーマ">${tp.map(y=>`<a href="${subjHash(curS,'topic',y.key)}"${y===t?' aria-current="page"':''}><span class="lt">${esc(y.title)}</span></a>`).join('')}</nav><div class="lecmain">
     <header class="lechead"><h2 style="margin:0 0 8px">${esc(t.title)}</h2><p class="sub" style="margin:0">${esc(t.lead||'')}${t.src?`<br>もとにした資料：${esc(t.src)}`:''}</p></header>
-    <section class="lsec${hideB?' hideb':''}">${ptsHTML(t.pts||[],'')}
+    <section class="lsec">${ptsHTML(t.pts||[],'')}
     ${us.length?`<div class="lnext">${us.map(([u,n])=>`<button class="btn pri" data-act="start" data-ex="${esc(curS+'~u~'+u)}" data-mode="learn">${esc(u)}の過去問 ${n}問を解く</button>`).join('')}</div>`:''}</section></div></div>`;mountGraphs(el)}
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
@@ -806,11 +818,10 @@ function renderLec(){const el=$('#p-lec'),ls=lecturesOf(curS);
   const pm=past.filter(mast).length,exN=past.filter(q=>q.ex).length,kN=past.length-exN,yrs=[...new Set(past.filter(q=>q.ex).flatMap(q=>q.years||[q.year]))].sort(),hot=past.filter(q=>q.years&&q.years.length>=3).length;
   const lexId=curS+'~l~'+x.key,la=att[lexId]||[],last=la[la.length-1],lw=last?last.wrong.filter(id=>EXQ[id]||past.some(q=>q.id===id)):[];
   const base=subjHash(curS,'lec',x.key),T=R.t||1,step=(n,h,c)=>`<a href="${base}${n>1?'/'+n:''}"${T===n?' aria-current="page"':''}><b>${n}</b><span>${h}</span><small>${c}</small></a>`;
-  setLast(base,x.key+' '+x.title);
   el.innerHTML=`<div class="lecwrap"><nav class="lecnav" aria-label="授業回">${nav}</nav><div class="lecmain">
     <header class="lechead"><span class="lk" style="font-family:inherit;letter-spacing:.04em">${esc(x.key)}<i>${o.date&&o.date!==x.key?esc(o.date)+' 実施':''}</i></span><h2 style="margin:6px 0 0">${esc(x.title||'（授業名未登録）')}</h2></header>
     <nav class="lsteps" aria-label="進め方">${step(1,'学習ポイント',pts.length+'項目')}${step(2,'演習問題',orig.length+'問')}${step(3,'過去問',past.length+'問')}</nav>
-    ${T===1?`<section class="lsec${hideB?' hideb':''}" id="lp1">
+    ${T===1?`<section class="lsec" id="lp1">
       ${pts.length?ptsHTML(pts,x.key):'<p class="sub">この回の学習ポイントはまだ書かれていません。</p>'}
       <div class="lnext"><a class="btn pri" href="${base}/2">次へ：演習問題を解く</a></div></section>`:''}
     ${T===2?`<section class="lsec" id="lp2"><h3>オリジナル演習問題<small>講義スライドから作った問題</small></h3>
@@ -997,7 +1008,7 @@ function renderPast(){const el=$('#p-past'),list=EXAMS[curS]||[];
       <div class="score">${last?`前回 ${last.score}/${last.total}（${fmtD(last.t)}）`:''}</div>
       ${full.length>1?`<div class="spark" aria-label="これまでの得点">${full.map(a=>`<i style="height:${Math.max(8,pctOf(a.score,a.total))}%" title="${a.score}/${a.total}"></i>`).join('')}</div>`:''}
       <div class="acts"><button class="btn pri" data-act="start" data-ex="${esc(e.id)}" data-mode="learn">一問ずつ解く</button><button class="btn" data-act="start" data-ex="${esc(e.id)}" data-mode="test">本番形式</button>${lw.length?`<button class="btn ng" data-act="start" data-ex="${esc(e.id)}" data-mode="learn" data-ids="last">前回の間違い ${lw.length}問</button>`:''}</div></article>`}).join('');
-  el.innerHTML=resumeHTML()+`<section class="easy"><div><h2>ちょこっと過去問</h2><p>何問やるかを押すだけ。まだの問題と間違えた問題から出して、1問ごとに解説を見せます。途中でやめても続きから解けます。</p></div>
+  el.innerHTML=`<section class="easy"><div><h2>ちょこっと過去問</h2><p>何問やるかを押すだけ。まだの問題と間違えた問題から出して、1問ごとに解説を見せます。</p></div>
       <div class="few">${[5,10,20].map(n=>`<button data-act="few" data-n="${n}" aria-label="${n}問解く">${n}<small>問</small></button>`).join('')}</div></section>
     <div class="xtra">${fq?`<article class="yc"><h3>よく出る問題　${fq.qs.length}問</h3><span class="meta">${list.length}年分のうち3年以上出ている問題だけを、出た回数の多い順に。</span><div class="acts"><button class="btn pri" data-act="start" data-ex="${esc(fq.id)}" data-mode="learn">よく出る問題を解く</button></div></article>`:''}
       <article class="yc"><h3>単元をえらんで解く</h3><span class="meta">年度をまたいで、同じ単元の問題をまとめて解きます（重複は除きます）。</span>
@@ -1138,8 +1149,8 @@ $('#gen').onclick=async()=>{const notes=$('#gNotes').value.trim();if(!notes){$('
 
 /* ---------- events ---------- */
 const ACT={
-  fold:b=>setFold(b.closest('article'),b.getAttribute('aria-expanded')==='true'),
-  foldall:b=>{$$('.pane:not([hidden]) .pts article').forEach(a=>setFold(a,!!b.dataset.v,false));saveFold()},
+  fold:b=>setFold(b,b.getAttribute('aria-expanded')==='true'),
+  foldall:b=>{$$('.pane:not([hidden]) .theme [data-act=fold]').forEach(a=>setFold(a,!!b.dataset.v,false));saveFold()},
   ch:b=>choose(+b.dataset.ci),submit:()=>submit(),
   next:()=>{popId=null;showQ(pickNext(cur&&cur.id))},
   ask:b=>{if(cur)askAI(cur,$('#qcard .ai'),b)},
@@ -1147,7 +1158,7 @@ const ACT={
   go:b=>ACT.pk(b),
   drillrv:(b,e)=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr=mkDr({review:true});cur=null},
   dquick:b=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr=mkDr({lec:b.dataset.l||'',kind:'q'});cur=null;newSes()},
-  hideb:b=>{hideB=!hideB;b.setAttribute('aria-pressed',hideB);const s=b.closest('.lsec');s.classList.toggle('hideb',hideB);s.querySelectorAll('b.show').forEach(x=>x.classList.remove('show'));$$('.pane:not([hidden]) #hideMsg').forEach(m=>{m.textContent=hideB?'隠れた語をタップすると見えます。':'押すと、青字の重要語が隠れます。'})},
+  hideb:b=>{const s=b.closest('.theme'),k=foldK('§'+b.dataset.h),on=!hideS.has(k);on?hideS.add(k):hideS.delete(k);b.setAttribute('aria-pressed',on);s.classList.toggle('hideb',on);s.querySelectorAll('b.show').forEach(x=>x.classList.remove('show'));if(on)setFold(s.querySelector('.thf'),false)},
   dkind:b=>{dr.kind=b.dataset.v;popId=null;newSes();renderDrillFilters();showQ(pickNext())},
   dfive:b=>{const s=b.dataset.s||curS;if(s!==curS){curS=s;fq=null}dr=mkDr({kind:'n'});cur=null},
   /* ちょこっと過去問：未着手・間違えた問題を先に、n問だけ */
@@ -1155,9 +1166,9 @@ const ACT={
     const l=uniqLatest(EXAMS[curS]||[]).filter(q=>!isW(q)).map(q=>[sc(q),q.id]).sort((x,y)=>x[0]-y[0]).slice(0,+b.dataset.n).map(x=>x[1]);if(l.length)startRun(curS+'~all','learn',l)},
   drillall:()=>{dr=mkDr();cur=null},
   drillpast:()=>{dr=mkDr({past:true});cur=null},
-  dunit:b=>{dr=mkDr({lec:b.dataset.l,unit:b.dataset.u});cur=null},
+  dunit:b=>{dr=mkDr({lec:b.dataset.l,unit:b.dataset.u,kind:b.dataset.kind||''});cur=null;newSes()},
   dlec:b=>{dr=mkDr({lec:b.dataset.l,review:b.dataset.rv==='1',orig:b.dataset.orig==='1',kind:b.dataset.kind||''});cur=null},
-  jump:(b,e)=>{e.preventDefault();const t=document.getElementById(b.dataset.to);if(t&&t.matches('article'))setFold(t,false);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
+  jump:(b,e)=>{e.preventDefault();const t=document.getElementById(b.dataset.to);if(t)openTo(t);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
   start:b=>{let ids=null;const ex=b.dataset.ex;exById(ex);
     if(b.dataset.ids==='wrong'&&run&&run.res)ids=run.ids.filter(id=>!run.res[id]);
     if(b.dataset.one)ids=[b.dataset.one];if(b.dataset.ids==='last'){const l=att[ex]||[];ids=l.length?l[l.length-1].wrong.filter(id=>EXQ[id]):null}
@@ -1169,7 +1180,7 @@ const ACT={
   del:b=>delCustom(b.dataset.id),
   gadd:b=>{const q=gen[+b.dataset.i];if(q){gen=gen.filter(x=>x!==q);addCustom(q);renderGen();$('#gMsg').textContent='追加しました。'}},
   gall:()=>{const k=gen.length;gen.forEach(q=>{custom.push(q);remote('custom',q.id,q)});gen=[];saveLocal();renderCustom();renderGen();$('#gMsg').textContent=k+'問を追加しました。'}};
-document.addEventListener('click',e=>{const w=hideB&&e.target.closest('.hideb .pts b');if(w){w.classList.toggle('show');return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
+document.addEventListener('click',e=>{const w=e.target.closest('.hideb .pts b');if(w){w.classList.toggle('show');return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;if(b.tagName!=='A')e.preventDefault();f(b,e)});
 $('#dLec').addEventListener('change',e=>{dr.lec=e.target.value;dr.unit='';dr.orig=false;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dUnit').addEventListener('change',e=>{dr.unit=e.target.value;popId=null;renderDrillFilters();showQ(pickNext())});
 $('#dAuto').onclick=()=>{autoOn=!autoOn;try{localStorage.setItem(LS+'.auto',autoOn?'1':'0')}catch(e){}if(!autoOn)stopAuto();$('#dAuto').setAttribute('aria-pressed',autoOn)};
